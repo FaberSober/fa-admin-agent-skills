@@ -54,6 +54,7 @@
 | --- | --- |
 | `documentation.md` | `documentation.md` |
 | `coding.md` | `coding.md` |
+| `tooling-and-tests.md` | `tooling-and-tests.md` |
 | `feature-modules.md` | `feature-modules.md` |
 | `theme.md` | `theme.md` |
 | `page-data-loading.md` | `page-data-loading.md` |

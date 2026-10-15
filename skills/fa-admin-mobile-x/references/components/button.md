@@ -30,7 +30,7 @@ import FaButton from '@/features/fa-core-mobile/components/fa-button.uvue'
 
 所有类型的禁用态复用 `getButtonDisabledStyle`：暗色背景 `#1b2434`、边框 `#2b3648`、文字 `#8290a6`；亮色使用对应浅色禁用配色。主题或状态改变时自动重算，恢复后回到对应类型的配色。业务仍需保留防重复提交逻辑；特殊表情、图标按钮继续使用下方原生按钮约定。
 
-验证：`node scripts/check-fa-button.mjs` 检查主题切换、禁用与恢复、loading 防重复点击、单次事件和尺寸。2026-10-11 已通过该检查、请求 Loading Demo 检查及原生按钮检查；未执行本次 Android/iOS 原生编译或真机验证。
+验证：`pnpm check --group core --name check-fa-button.mjs` 检查主题切换、禁用与恢复、loading 防重复点击、单次事件和尺寸。2026-10-11 已通过该检查、请求 Loading Demo 检查及原生按钮检查；未执行本次 Android/iOS 原生编译或真机验证。
 
 ## 最小用法
 
@@ -85,7 +85,7 @@ const emojiStyle = computed((): UTSJSONObject => getButtonDisabledStyle(dark.val
 
 ## 验证
 
-运行 `node scripts/check-buttons.mjs`，检查 `features/` 下所有原生按钮是否使用公共类、是否重复声明 class 或包含嵌套元素、是否重新加入纵向内边距及是否同时设置自定义高度和行高。该检查不代表文字已在设备上居中。
+运行 `pnpm check --group core --name check-buttons.mjs`，检查 `features/` 下所有原生按钮是否使用公共类、是否重复声明 class 或包含嵌套元素、是否重新加入纵向内边距及是否同时设置自定义高度和行高。该检查不代表文字已在设备上居中。
 
 本次公共样式已接入基础业务与 Demo 的 49 个原生按钮，静态检查及 HBuilderX 5.26 Android/iOS Vapor 资源编译通过；端侧文字居中、点击、禁用、加载及亮暗主题仍需真机验收。
 

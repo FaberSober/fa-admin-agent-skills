@@ -19,6 +19,7 @@ description: >
 | 场景 | 文档 |
 | --- | --- |
 | 新增或更新框架文档、分发同步 | [文档编写规范](references/documentation.md) |
+| 工程工具、脚本分层、检查与单元测试 | [工程工具与测试](references/tooling-and-tests.md) |
 | UTS、事件、样式、配置、验证 | [编码约定](references/coding.md) |
 | 新增模块、页面、依赖或入口 | [Feature 与路由](references/feature-modules.md) |
 | 主题存储、页面和导航栏配色 | [主题约定](references/theme.md) |
@@ -34,7 +35,7 @@ description: >
 - 旧项目使用前先核对是否已有 `FaButton`；未提供组件或需要特殊表情/图标按钮时，沿用当地原生 `<button>` 和共享样式工具。原生禁用颜色会覆盖 class，使用 `getButtonDisabledStyle` 绑定内联样式，不能仅添加暗色 class。具体参数与验证命令见按钮约定。
 - dialog 的页面示例不能当成共享组件；导入其他弹窗组件前先核对当地实现，不编造接口。
 - 普通内容、列表、入口和确认卡片使用 `fa-card` 宿主及首个子节点 `fa-card-surface` / `fa-card-fill` 背景结构。基础样式只在 `features/fa-core-mobile/styles/cards.css` 维护，圆角只有一处声明；页面只定义尺寸、间距和内容布局，不重复设置卡片背景、边框、圆角或用 `overflow: hidden` 裁剪。
-- 卡片边框用外层背景色绘制，填充层四边显式内缩；不要改回同一元素叠加原生 border 与背景。自定义组件内须导入公共卡片 CSS，避免样式隔离造成无背景。明暗主题和选中状态绑定到背景层，参考统一卡片 Demo；修改后运行 `node scripts/check-cards.mjs`，原生效果仍需目标端验证。旧项目先核对当地实现。
+- 卡片边框用外层背景色绘制，填充层四边显式内缩；不要改回同一元素叠加原生 border 与背景。自定义组件内须导入公共卡片 CSS，避免样式隔离造成无背景。明暗主题和选中状态绑定到背景层，参考统一卡片 Demo；修改后运行 `pnpm check --group core --name check-cards.mjs`，原生效果仍需目标端验证。旧项目先核对当地实现。
 - 触摸交互使用 `@tap`；只用目标 uni-app X 编译器支持的属性和 CSS，不直接套用 DOM/React 写法。
 - 不手改 `pages.json`、`features/generated/feature-registry.json`，不提交本机凭据和生成资源。
 - `references/` 来自框架维护源；冲突时以当地代码为准并修正文档。无源码时不要把副本当作平台验证证据。
