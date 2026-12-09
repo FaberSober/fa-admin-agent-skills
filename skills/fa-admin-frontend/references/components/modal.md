@@ -1,4 +1,4 @@
-# 弹窗组件选择
+# 对话框和抽屉组件选择
 
 | 场景 | 组件 |
 | --- | --- |
@@ -6,6 +6,7 @@
 | 可拖动、可切换全屏 | `DragModal` |
 | 带触发器的通用新增/编辑 | `BaseModal` |
 | 覆盖 `.fa-main`、承载复杂表单 | `FaFullContentModal` |
+| 侧边抽屉支持拖拽并记住宽度 | Ant Design `Drawer` + `@fa/ui` 的 `usePersistedDrawerSize` |
 
 ## DragModal
 
@@ -26,6 +27,29 @@ CRUD 弹窗首选。
   <Form>表单内容</Form>
 </BaseModal>
 ```
+
+## Drawer
+
+需要记住拖拽后的抽屉宽度时，先确认项目的 `@fa/ui` 已导出 `usePersistedDrawerSize`。展开 Hook 返回的属性即可启用拖拽和宽度记忆。
+
+```tsx
+import { usePersistedDrawerSize } from '@fa/ui';
+import { Drawer, type DrawerProps } from 'antd';
+
+function RunDetailDrawer({ open, onClose, children }: Pick<DrawerProps, 'open' | 'onClose' | 'children'>) {
+  const drawerSizeProps = usePersistedDrawerSize('fa-ai:run-audit-drawer-width', 840);
+
+  return (
+    <Drawer title="运行轨迹详情" open={open} onClose={onClose} {...drawerSizeProps}>
+      {children}
+    </Drawer>
+  );
+}
+```
+
+- 为每种抽屉选用带业务前缀且稳定的存储键，例如 `fa-ai:run-audit-drawer-width`。同一抽屉查看不同记录时共用该键。
+- 第二个参数是首次打开时的默认宽度，单位为像素。拖拽结束后，Hook 将宽度保存到浏览器本地存储，重新打开或刷新后沿用。
+- 让 Hook 提供 `defaultSize` 和 `resizable`，避免额外传入受控的 `size` 或覆盖 Hook 的拖拽回调。
 
 ## FaFullContentModal
 
