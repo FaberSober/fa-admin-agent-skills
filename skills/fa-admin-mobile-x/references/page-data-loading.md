@@ -32,11 +32,14 @@
 以下用法来自账号页，导入路径以 `features/fa-base-mobile/pages/mine/account/index.uvue` 为准：
 
 ```ts
-import { PageDataState } from '../../../common/page-data-state.uts'
-const profileState = new PageDataState()
+import { useFaPageData } from '@/features/fa-base-mobile/common/page-data.uts'
+const profileData = useFaPageData('资料加载失败')
+const loading = profileData.pending
+const errorMessage = profileData.error
 
-await profileState.load(loadingContext(pageOwner, 'refresh'), async (options) => {
+await profileData.load(loadingContext(pageOwner, 'refresh'), async (options, current) => {
  const nextUser = await getCurrentUser(options)
+ if (!current()) return
  saveUser(nextUser)
  user.value = nextUser
 }, true)
@@ -57,4 +60,23 @@ pnpm check --group base --name check-contacts.mjs
 pnpm check --group base --name check-messages.mjs
 ```
 
-检查覆盖并发首次加载、空数据、缓存容量/上下文失效、四标签重复切换请求次数、手动刷新、部门返回复用、已读及旧响应隔离。Node 检查不替代 UTS 编译或设备验收；平台与验收进度见 [实施计划](../plans/2026-09-30-page-loading-and-cache.md)。
+检查覆盖并发首次加载、空数据、缓存容量/上下文失效、四标签重复切换请求次数、手动刷新、部门返回复用、已读及旧响应隔离。Node 检查不替代 UTS 编译或设备验收；平台与验收进度见框架仓库的 `docs/plans/2026-09-30-page-loading-and-cache.md`。
+
+## 响应式加载辅助（BC04）
+
+`features/fa-base-mobile/common/page-data.uts` 提供 `useFaPageData(fallbackMessage = '加载失败')`，组合既有 PageDataState、PageSessionScope 和 Loading；不新增缓存。账号资料继续复用 getStoredUser/saveUser，编辑草稿与写操作不适用。
+
+| 接口 | 行为 |
+| --- | --- |
+| `initialized/pending/error` | ref 状态，可在模板中使用；不依赖普通类字段自动响应 |
+| `load(context, action, force = false)` | 委托现有状态进行初始化、并发合并和组合 Loading；action 接收 options 与 current 判断。有效异常写入 error，不向页面抛出，不发送提示；调用方不得用 await 返回当作业务成功信号 |
+| `invalidate()` | 使初始化与旧回调失效，重置响应式状态；不清除业务数据，查询参数变化时由页面调用 |
+| `syncSession(): boolean` | 接纳新会话并 invalidate，变化时返回 true；页面先清除旧数据，再读取新会话缓存或加载。load 内也执行此检查 |
+| `isActive(): boolean` | 页面作用域仍存活且会话一致；用于读取缓存等同步操作之前的保护 |
+| `dispose()` | 销毁作用域和既有状态，不释放 Loading owner；之后不执行加载 |
+
+回调在每次 await 后、业务写入或副作用前检查 current；invalidate/dispose/会话变化后旧结果不能提交。不要在 action 中递归调用同实例 load；同实例表示同一查询，强制刷新仍合并在途任务，参数变化需先 invalidate。刷新失败保留已初始化状态和业务数据，成功空结果也标记初始化。新的批次开始后旧 finally 不会修改其响应式状态。
+
+saveUser 或工作空间初始化可能主动递增会话版本；旧上下文的错误仍被抑制，但尚未开启新批次时会正常结束 pending，不会让按钮永久禁用。initialized 在会话已变化时保持 false，后续 syncSession 使查询失效。工具不将返回值、用户资料或临时凭据写入第二套缓存。
+
+2026-10-17：新增 check-page-data.mjs，扩展 check-profile.mjs，并运行既有 check-page-data-state.mjs；定向检查通过。2026-10-17 用户确认 BC04 验证通过；开发环境未执行 UTS 编译，用户验收平台和编译版本未记录。

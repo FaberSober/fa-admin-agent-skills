@@ -23,11 +23,11 @@ description: >
 | BaseBizTable 表格、列生成器、组合查询 | [pages/table.md](references/pages/table.md) |
 | Form 表单、InputNumber、Switch | [pages/form.md](references/pages/form.md) |
 | Select/SearchSelect 选择器 | [pages/select.md](references/pages/select.md) |
-| Tree/Cascader 树选择 | [pages/tree.md](references/pages/tree.md) |
+| FolderTree 目录侧栏、Tree/Cascader 树选择 | [pages/tree.md](references/pages/tree.md) |
 | 日期处理 | [pages/date.md](references/pages/date.md) |
 | Loading 请求状态 | [pages/loading.md](references/pages/loading.md) |
 | Tabs 标签页 | [pages/tabs.md](references/pages/tabs.md) |
-| 弹窗选择（Modal/DragModal/BaseModal） | [components/modal.md](references/components/modal.md) |
+| 对话框选择、抽屉拖拽和尺寸记忆 | [components/modal.md](references/components/modal.md) |
 | 文件上传 | [components/upload.md](references/components/upload.md) |
 | Office 文档查看/编辑 | [components/office.md](references/components/office.md) |
 | 拖拽排序 | [components/dnd.md](references/components/dnd.md) |

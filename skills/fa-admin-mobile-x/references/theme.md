@@ -8,16 +8,9 @@
 
 ```vue
 <script setup lang="uts">
-import { ref } from 'vue'
-import { applyThemeToNavigationBar, getThemeMode } from '../../../fa-core-mobile/common/theme.uts'
-import type { ThemeMode } from '../../../fa-core-mobile/common/theme.uts'
+import { useFaPageTheme } from '@/features/fa-core-mobile/common/page-theme.uts'
 
-const themeMode = ref<ThemeMode>(getThemeMode())
-onLoad(() => applyThemeToNavigationBar(themeMode.value))
-onPageShow(() => {
-  themeMode.value = getThemeMode()
-  applyThemeToNavigationBar(themeMode.value)
-})
+const { themeMode, dark } = useFaPageTheme()
 </script>
 ```
 
@@ -43,3 +36,11 @@ onPageShow(() => {
 初版仅核对工具接口及 icons demo 的调用，未执行端侧验证；后续验证记录如下。
 
 2026-10-03：`pnpm check --group core --name check-theme.mjs` 已覆盖工具底色/导航栏、读取异常，以及真实外观页首帧、保存成功/失败、重试、重复点击和返回读取。HBuilderX 5.26 Android/iOS Vapor 编译及资源导出通过；用户于 2026-10-03 确认 iOS 明暗切换、返回资料/首页同步及重启保持验证成功，IOS05-03 已完成；未执行本批 Android 端侧或真机视觉验收。
+
+## 页面主题试点（2026-10-17）
+
+共享工具 `features/fa-core-mobile/common/page-theme.uts` 提供 `useFaPageTheme(syncNavigationBar: boolean = true)`。仅在页面 setup 中调用一次，返回 `themeMode` ref 和 `dark` computed；初始化读取偏好，在 onLoad 和 onShow 时刷新并同步原生主题，不执行业务请求。试点为账号与安全页，页面不再重复注册主题生命周期。
+
+自定义导航栏页面可传 `false`，同时关闭原生页面底色和导航栏同步；页面 CSS 仍自行维护。保存主题不会广播给当前页面，外观设置页继续使用原有保存逻辑。
+
+本批定向 Node 检查通过；2026-10-17 用户确认 BC01 验证通过。开发环境未执行 UTS 编译，用户验收的具体平台和编译版本未记录。
