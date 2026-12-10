@@ -1,5 +1,7 @@
 # 表格 BaseBizTable
 
+调整现有列表页的布局、密度和操作区时，参见[紧凑型后台列表页](list-layout.md)。
+
 ## 基本用法
 
 标准 CRUD 列表页用 `useTableQueryParams` + `BaseBizTable`，列用 `BaseTableUtils` 生成器：

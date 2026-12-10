@@ -21,6 +21,7 @@ description: >
 | feature 组织、configs/services/types | [pages/feature-modules.md](references/pages/feature-modules.md) |
 | CRUD 页面流程、service/type | [pages/crud-pages.md](references/pages/crud-pages.md) |
 | BaseBizTable 表格、列生成器、组合查询 | [pages/table.md](references/pages/table.md) |
+| 紧凑列表布局、查询栏、表格密度、底部分页 | [pages/list-layout.md](references/pages/list-layout.md) |
 | Form 表单、InputNumber、Switch | [pages/form.md](references/pages/form.md) |
 | Select/SearchSelect 选择器 | [pages/select.md](references/pages/select.md) |
 | FolderTree 目录侧栏、Tree/Cascader 树选择 | [pages/tree.md](references/pages/tree.md) |
