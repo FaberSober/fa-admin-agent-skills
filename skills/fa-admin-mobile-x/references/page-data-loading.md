@@ -60,7 +60,7 @@ pnpm check --group base --name check-contacts.mjs
 pnpm check --group base --name check-messages.mjs
 ```
 
-检查覆盖并发首次加载、空数据、缓存容量/上下文失效、四标签重复切换请求次数、手动刷新、部门返回复用、已读及旧响应隔离。Node 检查不替代 UTS 编译或设备验收；平台与验收进度见 [实施计划](../plans/2026-09-30-page-loading-and-cache.md)。
+检查覆盖并发首次加载、空数据、缓存容量/上下文失效、四标签重复切换请求次数、手动刷新、部门返回复用、已读及旧响应隔离。Node 检查不替代 UTS 编译或设备验收；平台与验收进度见框架仓库的 `docs/plans/2026-09-30-page-loading-and-cache.md`。
 
 ## 响应式加载辅助（BC04）
 

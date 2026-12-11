@@ -1,8 +1,8 @@
 # 移动端 Feature 模块
 
-分类：开发规范。实现：`scripts/generate-pages.mjs`、`scripts/watch-pages.mjs`；示例清单：`features/fa-demo-mobile/feature.json`。本文源码路径相对 `mobile-x/`。
+分类：开发规范。实现：`scripts/generate/generate-pages.mjs`、`scripts/generate/watch-pages.mjs`；示例清单：`features/fa-demo-mobile/feature.json`。本文源码路径相对 `mobile-x/`。
 
-`features/<模块名>/` 是移动端功能的源码边界。每个可装配模块在目录内提供 `feature.json`，由 `scripts/generate-pages.mjs` 汇总生成 uni-app X 使用的 `pages.json` 和首页入口清单。
+`features/<模块名>/` 是移动端功能的源码边界。每个可装配模块在目录内提供 `feature.json`，由 `scripts/generate/generate-pages.mjs` 汇总生成 uni-app X 使用的 `pages.json` 和首页入口清单。
 
 ## 新增模块或页面
 

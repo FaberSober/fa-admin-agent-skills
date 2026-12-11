@@ -95,7 +95,7 @@ const emojiStyle = computed((): UTSJSONObject => getButtonDisabledStyle(dark.val
 
 2026-10-17 UI01B：FaButton、纯按钮工具和公共样式迁入独立 UI Feature，按钮 Demo 增加组件类型、尺寸、禁用/加载切换、点击计数及不持久化的明暗预览。按钮逻辑、原生按钮、图标及卡片/依赖检查通过；HBuilderV 配套 SDK CLI `5.31.2026100911-alpha` Android 资源编译及导出通过，完整日志无 warning/error。用户确认本批人工验证通过，UI01B 状态为 ✅已完成，未单独注明验收平台；本次自动化未构建 APK、未运行设备、未编译 iOS。
 
-运行 `pnpm check --group core --name check-buttons.mjs`，检查 `features/` 下原生按钮的样式与结构，并限制原生按钮只用于 FaButton 实现、按钮原生能力 Demo 和表情手势。该检查不代表文字已在设备上居中。
+运行 `pnpm check --group core --name check-buttons.mjs`，检查 `features/` 下原生按钮是否使用公共类、是否重复声明 class 或包含嵌套元素、纵向内边距是否为 0，以及自定义高度是否与行高匹配。检查也限制原生按钮只用于 FaButton 实现、按钮原生能力 Demo 和表情手势。该检查不代表文字已在设备上居中。
 
 历史记录（2026-10-10）：公共样式接入基础业务与 Demo 的 49 个原生按钮，静态检查及 HBuilderX 5.26 Android/iOS Vapor 资源编译通过；端侧文字居中、点击、禁用、加载及亮暗主题仍需真机验收。
 

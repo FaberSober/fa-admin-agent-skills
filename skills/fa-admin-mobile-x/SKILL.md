@@ -19,6 +19,7 @@ description: >
 | 场景 | 文档 |
 | --- | --- |
 | 新增或更新框架文档、分发同步 | [文档编写规范](references/documentation.md) |
+| 工程工具、脚本分层、检查与单元测试 | [工程工具与测试](references/tooling-and-tests.md) |
 | UTS、事件、样式、配置、验证 | [编码约定](references/coding.md) |
 | 场景选组件、真实导入、Demo 与定向复用规则 | [UI 组件目录](references/ui-components.md) |
 | 新增模块、页面、依赖或入口 | [Feature 与路由](references/feature-modules.md) |
@@ -44,7 +45,7 @@ description: >
 - 常规设置行优先复用 UI 的 FaCell / FaCellGroup；分组只提供卡片背景，每行显式传 `dark`，最后一行传 `border=false`。FaCell 支持标题、说明、值、图标、箭头、禁用和 `@press`；纯展示行传 `clickable=false`，隐藏箭头另传 `arrow=false`。路由与请求留在业务层；已有业务设置入口保留自身事件契约，内部复用通用行。
 - 常规输入项优先复用 UI 的 FaField，使用 `v-model`、显式 `dark`、`disabled` 与业务 `error`。组件透传原生输入能力，先同步确认值再派发 `confirm`；focus 请求随 focus/blur 事件复位。不裁剪、记录或存储密码；校验、请求及验证码倒计时仍由业务层处理，原生键盘与 maxlength 需目标端验收。
 - 固定高度列表/网格排序复用 UI 的 FaSortList / FaSortGrid，使用稳定唯一 rowKey，条目由插槽提供。列表 `sort-end(list, oldIndex, newIndex)` 与网格 `sort-end(list)` 保持不同签名；业务接收结果后更新 list 并自行保存。取消、外部更新或页面离开会废弃未完成拖动，不提供自动滚动或变高条目能力；按拖动排序文档验证原生手势和浮层。
-- 未迁移页面仍可使用 `fa-card` 宿主及首个子节点 `fa-card-surface` / `fa-card-fill` 背景结构。基础样式只在 `features/fa-ui-mobile/styles/cards.css` 维护，core 旧路径仅转引；圆角只有一处声明。边框用外层背景绘制，填充层四边显式内缩，不叠加原生 border，不重复定义背景和圆角或用 `overflow: hidden` 裁剪。自定义组件内导入公共 CSS；运行 `pnpm check --group core --name check-cards.mjs`，原生效果仍需目标端验证。
+- 未迁移页面仍可使用 `fa-card` 宿主及首个子节点 `fa-card-surface` / `fa-card-fill` 背景结构。基础样式只在 `features/fa-ui-mobile/styles/cards.css` 维护，core 旧路径仅转引；圆角只有一处声明。边框用外层背景绘制，填充层四边显式内缩，不叠加原生 border，不重复定义背景和圆角或用 `overflow: hidden` 裁剪。自定义组件内导入公共 CSS，明暗主题和选中状态绑定到背景层，参考统一卡片 Demo；运行 `pnpm check --group core --name check-cards.mjs`，原生效果仍需目标端验证。
 - 触摸交互使用 `@tap`；只用目标 uni-app X 编译器支持的属性和 CSS，不直接套用 DOM/React 写法。
 - 不手改 `pages.json`、`features/generated/feature-registry.json`，不提交本机凭据和生成资源。
 - `references/` 来自框架维护源；冲突时以当地代码为准并修正文档。无源码时不要把副本当作平台验证证据。
