@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "skills": [
     {
+      "name": "fa-compact-admin-ui",
+      "path": "skills/fa-compact-admin-ui"
+    },
+    {
       "name": "fa-admin-backend",
       "path": "skills/fa-admin-backend"
     },

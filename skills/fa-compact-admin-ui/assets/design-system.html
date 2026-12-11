@@ -1,0 +1,1330 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI 设计规范 — FaAdmin Design System v1.0</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Mona+Sans:wght@500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    :root {
+      --fa-font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --fa-font-mono: 'JetBrains Mono', 'Source Code Pro', monospace;
+    }
+
+    body {
+      font-family: var(--fa-font-sans);
+      background-color: #F5F7FA;
+      color: #334155;
+    }
+
+    body.app-dark {
+      background-color: #0E1017;
+      color: #E0E2E9;
+    }
+
+    .font-fa-sans { font-family: var(--fa-font-sans); }
+    .font-fa-mono { font-family: var(--fa-font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Outer Workspace Chrome Classes (Contrast-safe) */
+    .fa-toolbar { background-color: #FFFFFF; border-color: #E8ECF1; }
+    .fa-sidebar { background-color: #FFFFFF; border-color: #E8ECF1; }
+    .fa-card { background-color: #FFFFFF; border-color: #E8ECF1; }
+    .fa-subbox { background-color: #F5F7FA; border-color: #E8ECF1; }
+    .fa-heading { color: #1E293B; }
+    .fa-text-main { color: #334155; }
+    .fa-text-sub { color: #475569; }
+    .fa-badge-info { background-color: #DBEAFE; color: #1D4ED8; }
+    .fa-btn-brand { background-color: #2563EB; color: #FFFFFF; }
+    .fa-seg-wrap { background-color: #F5F7FA; border-color: #E8ECF1; }
+    .fa-seg-active { background-color: #FFFFFF; color: #1D4ED8; border: 1px solid #E8ECF1; }
+    .fa-seg-idle { color: #475569; }
+    .fa-input { background-color: #FFFFFF; border-color: #B8C2CF; color: #334155; }
+    .fa-nav-active { background-color: #DBEAFE; color: #1D4ED8; font-weight: 500; }
+    .fa-nav-idle { color: #334155; }
+    .fa-nav-idle:hover { background-color: #F5F7FA; }
+    .fa-divider { border-color: #E8ECF1; }
+    .fa-toast { background-color: #1E293B; color: #FFFFFF; }
+
+    /* Scoped Light & Dark Theme Tokens */
+    .ds-light {
+      --bg-base: #FFFFFF;
+      --bg-sub: #F5F7FA;
+      --bg-float: #FFFFFF;
+      --bg-thead: #F0F3F7;
+      --bg-menu-active: #DBEAFE;
+      --bg-row-selected: #F5F9FF;
+      --bg-row-hover: #EAF2FF;
+      --text-main: #334155;
+      --text-sub: #475569;
+      --text-placeholder: #5B6472;
+      --input-bg: #FFFFFF;
+      --input-border: #B8C2CF;
+      --border-line: #E8ECF1;
+      --primary: #2563EB;
+      --primary-text: #1D4ED8;
+      --primary-hover: #1D4ED8;
+      --primary-active: #1E40AF;
+      --success: #166534;
+      --success-bg: #DCFCE7;
+      --warning: #92400E;
+      --warning-bg: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --info-bg: #DBEAFE;
+      --neutral-bg: #E2E8F0;
+      --chk-bg: #2563EB;
+      --chk-border: #2563EB;
+      --chk-tick: #FFFFFF;
+      --btn-default-bg: #FFFFFF;
+      --btn-disabled-bg: #F1F5F9;
+      --btn-disabled-text: #475569;
+      --tooltip-bg: #1E293B;
+      --tooltip-text: #FFFFFF;
+    }
+
+    .ds-dark {
+      --bg-base: #13141C;
+      --bg-sub: #181922;
+      --bg-float: #181922;
+      --bg-thead: #1E202A;
+      --bg-menu-active: #1C2E52;
+      --bg-row-selected: #1B2333;
+      --bg-row-hover: #222D42;
+      --text-main: #E0E2E9;
+      --text-sub: #A0A5B3;
+      --text-placeholder: #8C919E;
+      --input-bg: #13141C;
+      --input-border: #41444F;
+      --border-line: #2C2E38;
+      --primary: #2563EB;
+      --primary-text: #93C5FD;
+      --primary-hover: #1D4ED8;
+      --primary-active: #1D4ED8;
+      --success: #86BBA6;
+      --success-bg: #142B23;
+      --warning: #FBBF24;
+      --warning-bg: #2D2310;
+      --danger: #F87171;
+      --danger-bg: #2E171B;
+      --info-bg: #1C2E52;
+      --neutral-bg: #1E202A;
+      --chk-bg: #343946;
+      --chk-border: #525866;
+      --chk-tick: #E5E7EB;
+      --btn-default-bg: #181922;
+      --btn-disabled-bg: #181922;
+      --btn-disabled-text: #858995;
+      --tooltip-bg: #2C2E38;
+      --tooltip-text: #E0E2E9;
+    }
+
+    .ds-surface {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      border-color: var(--border-line);
+    }
+
+    .ds-sub-surface {
+      background-color: var(--bg-sub);
+      color: var(--text-main);
+      border-color: var(--border-line);
+    }
+
+    /* Density support */
+    [data-density="compact"] .ds-card-pad { padding: 12px; }
+    [data-density="default"] .ds-card-pad { padding: 16px; }
+    [data-density="spacious"] .ds-card-pad { padding: 20px; }
+
+    [data-density="compact"] .ds-row-h { height: 32px; }
+    [data-density="default"] .ds-row-h { height: 36px; }
+    [data-density="spacious"] .ds-row-h { height: 42px; }
+
+    /* Custom Checkbox Visuals */
+    .fa-chk {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--input-border);
+      background-color: var(--input-bg);
+      flex-shrink: 0;
+    }
+    .fa-chk.checked {
+      background-color: var(--chk-bg);
+      border-color: var(--chk-border);
+      color: var(--chk-tick);
+    }
+
+    /* Custom Scrollbar Track for Table Demo */
+    .fa-scrollbar-track {
+      height: 8px;
+      background-color: var(--bg-sub);
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      padding: 0 2px;
+    }
+    .fa-scrollbar-thumb {
+      height: 4px;
+      width: 58%;
+      border-radius: 9999px;
+      background-color: var(--input-border);
+    }
+
+    /* Theme View Mode Filtering */
+    [data-theme-view="light"] .ds-dark-col { display: none; }
+    [data-theme-view="light"] .ds-dual-grid { grid-template-columns: minmax(0, 1fr); }
+    [data-theme-view="dark"] .ds-light-col { display: none; }
+    [data-theme-view="dark"] .ds-dual-grid { grid-template-columns: minmax(0, 1fr); }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col font-fa-sans" data-theme-view="dual" data-density="compact" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. 顶部工具栏 (Compact 48px) -->
+  <header id="top-toolbar" class="fa-toolbar sticky top-0 z-30 h-12 px-4 border-b flex items-center justify-between gap-4 shrink-0">
+    <!-- Left: Title + English Subtitle + Version -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="fa-btn-brand w-6 h-6 rounded-sm flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">palette</span>
+      </div>
+      <h1 data-design-text-token="title-lg" class="fa-heading text-title-md font-semibold shrink-0">UI 设计规范</h1>
+      <span class="fa-text-sub" aria-hidden="true">/</span>
+      <span data-design-text-token="body-sm" class="fa-text-sub text-body-sm font-medium shrink-0">FaAdmin Design System</span>
+      <span data-design-text-token="label-sm" class="fa-badge-info px-1.5 py-0.5 rounded-sm font-fa-mono text-label-sm font-medium shrink-0">v1.0</span>
+    </div>
+
+    <!-- Right: Theme Switcher + Density Switcher + Search -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <!-- Theme Mode Segmented -->
+      <div class="fa-seg-wrap h-7 p-0.5 rounded-sm border inline-flex items-center gap-0.5" role="group" aria-label="主题预览模式">
+        <button type="button" data-view-btn="light" class="fa-seg-idle h-6 px-2.5 rounded-sm text-label-md font-medium inline-flex items-center gap-1 transition-colors">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">light_mode</span>
+          <span>亮色</span>
+        </button>
+        <button type="button" data-view-btn="dark" class="fa-seg-idle h-6 px-2.5 rounded-sm text-label-md font-medium inline-flex items-center gap-1 transition-colors">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">dark_mode</span>
+          <span>暗色</span>
+        </button>
+        <button type="button" data-view-btn="dual" class="fa-seg-active h-6 px-2.5 rounded-sm text-label-md font-medium inline-flex items-center gap-1 transition-colors">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">contrast</span>
+          <span>双主题对照</span>
+        </button>
+      </div>
+
+      <!-- Component Density Segmented -->
+      <div class="fa-seg-wrap h-7 p-0.5 rounded-sm border inline-flex items-center gap-0.5" role="group" aria-label="组件密度切换">
+        <button type="button" data-density-btn="compact" class="fa-seg-active h-6 px-2 rounded-sm text-label-md font-medium transition-colors">紧凑</button>
+        <button type="button" data-density-btn="default" class="fa-seg-idle h-6 px-2 rounded-sm text-label-md font-medium transition-colors">默认</button>
+        <button type="button" data-density-btn="spacious" class="fa-seg-idle h-6 px-2 rounded-sm text-label-md font-medium transition-colors">宽松</button>
+      </div>
+
+      <!-- Search Components Input -->
+      <div class="relative w-56 flex items-center">
+        <span class="material-symbols-outlined text-title-sm fa-text-sub absolute left-2.5 pointer-events-none" aria-hidden="true">search</span>
+        <input id="ds-search-input" type="text" placeholder="搜索组件或 Token..." class="fa-input w-full h-7 py-0 pl-8 pr-3 rounded-sm border text-label-md focus-visible:ring-2 focus-visible:ring-light-primary-container">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Split: Left Directory (192px) + Right Showcase Area -->
+  <div class="flex-1 flex min-h-0">
+
+    <!-- 2. 左侧规范目录 (192px) -->
+    <aside id="left-nav" class="fa-sidebar w-48 shrink-0 border-r p-2 flex flex-col gap-0.5 sticky top-12 self-start">
+      <a href="#sec-overview" data-nav-target="sec-overview" class="ds-nav-item fa-nav-active h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>设计概览</span>
+      </a>
+      <a href="#sec-colors" data-nav-target="sec-colors" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>主题配色</span>
+      </a>
+      <a href="#sec-typography" data-nav-target="sec-typography" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>字体排版</span>
+      </a>
+      <a href="#sec-spacing" data-nav-target="sec-spacing" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>尺寸与间距</span>
+      </a>
+      <a href="#sec-icons" data-nav-target="sec-icons" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>图标规范</span>
+      </a>
+      <a href="#sec-button" data-nav-target="sec-button" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>按钮 Button</span>
+      </a>
+      <a href="#sec-controls" data-nav-target="sec-controls" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>输入框 Input</span>
+      </a>
+      <a href="#sec-controls" data-nav-target="sec-controls" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>下拉选择 Select</span>
+      </a>
+      <a href="#sec-controls" data-nav-target="sec-controls" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>选择控件</span>
+      </a>
+      <a href="#sec-tag" data-nav-target="sec-tag" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>标签 Tag</span>
+      </a>
+      <a href="#sec-table" data-nav-target="sec-table" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>数据表格 Table</span>
+      </a>
+      <a href="#sec-table" data-nav-target="sec-table" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>分页 Pagination</span>
+      </a>
+      <a href="#sec-tabs" data-nav-target="sec-tabs" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>标签页 Tabs</span>
+      </a>
+      <a href="#sec-controls" data-nav-target="sec-controls" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>表单 Form</span>
+      </a>
+      <a href="#sec-tabs" data-nav-target="sec-tabs" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>树形组件 Tree</span>
+      </a>
+      <a href="#sec-feedback" data-nav-target="sec-feedback" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>弹窗 Modal</span>
+      </a>
+      <a href="#sec-feedback" data-nav-target="sec-feedback" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>抽屉 Drawer</span>
+      </a>
+      <a href="#sec-feedback" data-nav-target="sec-feedback" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>消息反馈</span>
+      </a>
+      <a href="#sec-layout" data-nav-target="sec-layout" class="ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors">
+        <span>页面布局模板</span>
+      </a>
+    </aside>
+
+    <!-- 3. 右侧主展示区域 (Modular Cards, 12-16px gaps, Dual-theme Side-by-Side) -->
+    <main class="flex-1 min-w-0 p-3.5 flex flex-col gap-3.5">
+
+      <!-- 设计概览 Summary Strip -->
+      <section id="sec-overview" class="ds-module fa-card border rounded-md px-4 py-2.5 flex items-center justify-between gap-4" data-keywords="设计概览 overview react ant design">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="fa-heading text-title-sm font-semibold shrink-0">设计概览</span>
+          <span class="fa-text-sub text-body-sm">基于 React + Ant Design 的紧凑型企业级后台规范，冷灰中性底色搭配科技蓝主色，双主题像素级对齐。</span>
+        </div>
+        <div class="fa-text-sub flex items-center gap-4 shrink-0 text-label-md font-fa-mono">
+          <span>Color Tokens <strong class="fa-text-main">17</strong></span>
+          <span>Control Heights <strong class="fa-text-main">24 / 28 / 32px</strong></span>
+          <span>Base Grid <strong class="fa-text-main">4px</strong></span>
+        </div>
+      </section>
+
+      <!-- 模块 A：主题色板 Color Tokens -->
+      <section id="sec-colors" class="ds-module fa-card border rounded-md ds-card-pad flex flex-col gap-3" data-keywords="主题配色 color tokens 颜色 hex">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h2 class="fa-heading text-title-md font-semibold">主题配色 Color Tokens</h2>
+            <span class="fa-text-sub text-label-md">17 项核心语义色板（点击 HEX 可复制）</span>
+          </div>
+          <div class="fa-text-sub flex items-center gap-3 text-label-md">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></span> 亮色 Light</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-dark-surface border border-dark-outline"></span> 暗色 Dark</span>
+          </div>
+        </div>
+
+        <!-- Compact 17-Token Grid -->
+        <div id="color-token-grid" class="grid grid-cols-6 gap-2">
+          <!-- Populated cleanly via inline script -->
+        </div>
+      </section>
+
+      <!-- Row: 模块 B (字体排版) + 模块 I (尺寸与间距 & 图标规范) -->
+      <div class="grid grid-cols-12 gap-3.5 items-stretch">
+        <!-- 模块 B：字体与排版 Typography (7 cols) -->
+        <section id="sec-typography" class="ds-module col-span-7 fa-card border rounded-md ds-card-pad flex flex-col justify-between gap-3" data-keywords="字体排版 typography noto sans sc inter jetbrains mono">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="fa-heading text-title-md font-semibold truncate">字体与排版 Typography</h2>
+            <div class="fa-text-sub flex items-center gap-1.5 text-label-md shrink-0">
+              <span class="fa-subbox px-1.5 py-0.5 rounded-sm border">Noto Sans SC</span>
+              <span class="fa-subbox px-1.5 py-0.5 rounded-sm border">Inter</span>
+              <span class="fa-subbox px-1.5 py-0.5 rounded-sm border font-fa-mono">JetBrains Mono</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-3">
+            <!-- Type Scale & Weights -->
+            <div class="col-span-7 fa-divider fa-text-main border rounded divide-y">
+              <div class="px-3 py-1.5 flex items-baseline justify-between gap-2">
+                <span class="text-headline-md font-semibold">一级标题 AaBb</span>
+                <span class="fa-text-sub font-fa-mono text-label-md">20px · 600</span>
+              </div>
+              <div class="px-3 py-1.5 flex items-baseline justify-between gap-2">
+                <span class="text-title-md font-semibold">页面标题（请求日志）</span>
+                <span class="fa-text-sub font-fa-mono text-label-md">16px · 600</span>
+              </div>
+              <div class="px-3 py-1.5 flex items-baseline justify-between gap-2">
+                <span class="text-title-sm font-medium">模块标题 · 500 Medium</span>
+                <span class="fa-text-sub font-fa-mono text-label-md">14px · 500</span>
+              </div>
+              <div class="px-3 py-1.5 flex items-baseline justify-between gap-2">
+                <span class="text-body-sm font-normal">正文及表格内容 · 400 Regular</span>
+                <span class="fa-text-sub font-fa-mono text-label-md">13px · 400</span>
+              </div>
+              <div class="px-3 py-1.5 flex items-baseline justify-between gap-2">
+                <span class="fa-text-sub text-label-md">辅助文字与提示说明</span>
+                <span class="fa-text-sub font-fa-mono text-label-md">12px · 400</span>
+              </div>
+            </div>
+
+            <!-- Numeric Alignment Examples -->
+            <div class="col-span-5 fa-subbox border rounded p-2.5 flex flex-col justify-between gap-1.5">
+              <div class="fa-text-sub text-label-md font-medium">等宽数字排版（tabular-nums）</div>
+              <div class="fa-text-main flex flex-col gap-1 font-fa-mono text-body-sm">
+                <div class="flex items-center justify-between"><span class="fa-text-sub text-label-md">日志总数</span><span>11,315</span></div>
+                <div class="flex items-center justify-between"><span class="fa-text-sub text-label-md">请求 IP</span><span>192.168.1.100</span></div>
+                <div class="flex items-center justify-between"><span class="fa-text-sub text-label-md">浏览器版本</span><span>159.0.0.0</span></div>
+                <div class="flex items-center justify-between"><span class="fa-text-sub text-label-md">时间戳</span><span>2026-12-11 13:22:34</span></div>
+                <div class="flex items-center justify-between"><span class="fa-text-sub text-label-md">数据包大小</span><span>128 KB</span></div>
+                <div class="flex items-center justify-between"><span class="fa-text-sub text-label-md">接口耗时</span><span>593 ms</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 模块 I & 图标规范：尺寸与间距规范 (5 cols) -->
+        <section id="sec-spacing" class="ds-module col-span-5 fa-card border rounded-md ds-card-pad flex flex-col justify-between gap-3" data-keywords="尺寸与间距 图标规范 spacing radius height icon">
+          <div class="flex items-center justify-between">
+            <h2 class="fa-heading text-title-md font-semibold">尺寸与间距 · 图标规范</h2>
+            <span class="fa-text-sub font-fa-mono text-label-md">Base 4px · Border 1px</span>
+          </div>
+
+          <!-- Spacing Rulers -->
+          <div class="fa-subbox flex items-end justify-between gap-2 px-3 py-2 border rounded">
+            <div class="flex flex-col items-center gap-1"><div class="w-1 h-1 bg-light-primary-container rounded-sm"></div><span class="fa-text-sub font-fa-mono text-label-sm">4</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-2 h-2 bg-light-primary-container rounded-sm"></div><span class="fa-text-sub font-fa-mono text-label-sm">8</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-3 h-3 bg-light-primary-container rounded-sm"></div><span class="fa-text-sub font-fa-mono text-label-sm">12</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-4 h-4 bg-light-primary-container rounded-sm"></div><span class="fa-text-sub font-fa-mono text-label-sm">16</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-6 h-6 bg-light-primary-container/80 rounded-sm"></div><span class="fa-text-sub font-fa-mono text-label-sm">24</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-8 h-8 bg-light-primary-container/60 rounded-sm"></div><span class="fa-text-sub font-fa-mono text-label-sm">32px</span></div>
+          </div>
+
+          <!-- Control Heights + Radius + Icons -->
+          <div class="grid grid-cols-2 gap-2.5 text-label-md">
+            <div class="fa-divider border rounded p-2 flex flex-col gap-1.5">
+              <span class="fa-text-sub font-medium">控件高度 &amp; 圆角</span>
+              <div class="flex items-center gap-1.5 whitespace-nowrap">
+                <span class="fa-input h-6 px-2 rounded-sm border inline-flex items-center font-fa-mono text-label-sm">24px</span>
+                <span class="fa-badge-info h-7 px-2 rounded border border-light-primary-container inline-flex items-center font-fa-mono text-label-sm">28px</span>
+                <span class="fa-input h-8 px-2 rounded-md border inline-flex items-center font-fa-mono text-label-sm">32px</span>
+              </div>
+            </div>
+            <div id="sec-icons" class="fa-divider border rounded p-2 flex flex-col gap-1.5">
+              <span class="fa-text-sub font-medium">图标尺寸（12–24px）</span>
+              <div class="fa-text-main flex items-center justify-between">
+                <span class="material-symbols-outlined text-label-md" title="12px">search</span>
+                <span class="material-symbols-outlined text-title-sm" title="14px">refresh</span>
+                <span class="material-symbols-outlined text-title-md" title="16px">settings</span>
+                <span class="material-symbols-outlined text-headline-md" title="20px">folder</span>
+                <span class="material-symbols-outlined text-headline-lg" title="24px">verified_user</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 模块 C：基础按钮 Button (Dual Theme Side-by-Side) -->
+      <section id="sec-button" class="ds-module fa-card border rounded-md ds-card-pad flex flex-col gap-3" data-keywords="按钮 button 查询 保存 重置 删除">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h2 class="fa-heading text-title-md font-semibold">基础按钮 Button</h2>
+            <span class="fa-text-sub text-label-md">圆角 4px · 高度 Small 24px / Default 28px / Large 32px · 5 种交互状态</span>
+          </div>
+        </div>
+
+        <div class="ds-dual-grid grid grid-cols-2 gap-3">
+          <!-- Light Button Panel -->
+          <div class="ds-light ds-sub-surface border rounded-md p-3 flex flex-col gap-2.5">
+            <div class="text-label-md font-medium" style="color: var(--text-sub);">亮色主题 Light</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="h-7 px-3 rounded text-body-sm font-medium text-light-on-primary" style="background-color: var(--primary);">查询</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm font-medium text-light-on-primary" style="background-color: var(--primary);">保存</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm font-medium text-light-on-primary" style="background-color: var(--primary);">应用更新</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border" style="background-color: var(--btn-default-bg); border-color: var(--input-border); color: var(--text-main);">重置</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border" style="background-color: var(--btn-default-bg); border-color: var(--input-border); color: var(--text-main);">取消</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border inline-flex items-center gap-1" style="background-color: var(--btn-default-bg); border-color: var(--input-border); color: var(--text-main);">
+                <span class="material-symbols-outlined text-title-sm">refresh</span><span>刷新</span>
+              </button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border inline-flex items-center gap-1" style="background-color: var(--btn-default-bg); border-color: var(--danger); color: var(--danger);">
+                <span class="material-symbols-outlined text-title-sm">delete</span><span>删除</span>
+              </button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border" style="background-color: var(--btn-default-bg); border-color: var(--danger); color: var(--danger);">清空日志</button>
+              <button type="button" class="h-7 px-2 rounded text-body-sm font-medium" style="color: var(--primary-text);">查看详情</button>
+              <button type="button" aria-label="设置" class="w-7 h-7 rounded border inline-flex items-center justify-center" style="background-color: var(--btn-default-bg); border-color: var(--input-border); color: var(--text-main);">
+                <span class="material-symbols-outlined text-title-md">settings</span>
+              </button>
+            </div>
+            <!-- States & Sizes -->
+            <div class="pt-2 border-t flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-line);">
+              <div class="flex items-center gap-1.5 text-label-md">
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center" style="background-color: var(--primary);">Default</span>
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center" style="background-color: var(--primary-hover);">Hover</span>
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center" style="background-color: var(--primary-active);">Active</span>
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center ring-2 ring-light-primary-container/30" style="background-color: var(--primary);">Focus</span>
+                <span class="h-6 px-2.5 rounded border inline-flex items-center cursor-not-allowed" style="background-color: var(--btn-disabled-bg); border-color: var(--border-line); color: var(--btn-disabled-text);">Disabled</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="h-6 px-2 rounded border text-label-md inline-flex items-center" style="background-color: var(--btn-default-bg); border-color: var(--input-border);">S 24</span>
+                <span class="h-7 px-2.5 rounded border text-body-sm inline-flex items-center" style="background-color: var(--btn-default-bg); border-color: var(--input-border);">M 28</span>
+                <span class="h-8 px-3 rounded border text-body-sm inline-flex items-center" style="background-color: var(--btn-default-bg); border-color: var(--input-border);">L 32</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Button Panel -->
+          <div class="ds-dark ds-sub-surface border rounded-md p-3 flex flex-col gap-2.5">
+            <div class="text-label-md font-medium" style="color: var(--text-sub);">暗色主题 Dark</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="h-7 px-3 rounded text-body-sm font-medium text-light-on-primary" style="background-color: var(--primary);">查询</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm font-medium text-light-on-primary" style="background-color: var(--primary);">保存</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm font-medium text-light-on-primary" style="background-color: var(--primary);">应用更新</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border" style="background-color: var(--btn-default-bg); border-color: var(--input-border); color: var(--text-main);">重置</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border" style="background-color: var(--btn-default-bg); border-color: var(--input-border); color: var(--text-main);">取消</button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border inline-flex items-center gap-1" style="background-color: var(--btn-default-bg); border-color: var(--input-border); color: var(--text-main);">
+                <span class="material-symbols-outlined text-title-sm">refresh</span><span>刷新</span>
+              </button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border inline-flex items-center gap-1" style="background-color: var(--btn-default-bg); border-color: var(--danger); color: var(--danger);">
+                <span class="material-symbols-outlined text-title-sm">delete</span><span>删除</span>
+              </button>
+              <button type="button" class="h-7 px-3 rounded text-body-sm border" style="background-color: var(--btn-default-bg); border-color: var(--danger); color: var(--danger);">清空日志</button>
+              <button type="button" class="h-7 px-2 rounded text-body-sm font-medium" style="color: var(--primary-text);">查看详情</button>
+              <button type="button" aria-label="设置" class="w-7 h-7 rounded border inline-flex items-center justify-center" style="background-color: var(--btn-default-bg); border-color: var(--input-border); color: var(--text-main);">
+                <span class="material-symbols-outlined text-title-md">settings</span>
+              </button>
+            </div>
+            <!-- States & Sizes -->
+            <div class="pt-2 border-t flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-line);">
+              <div class="flex items-center gap-1.5 text-label-md">
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center" style="background-color: var(--primary);">Default</span>
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center" style="background-color: var(--primary-hover);">Hover</span>
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center" style="background-color: var(--primary-active);">Active</span>
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center ring-2 ring-light-primary-container/35" style="background-color: var(--primary);">Focus</span>
+                <span class="h-6 px-2.5 rounded border inline-flex items-center cursor-not-allowed" style="background-color: var(--btn-disabled-bg); border-color: var(--border-line); color: var(--btn-disabled-text);">Disabled</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="h-6 px-2 rounded border text-label-md inline-flex items-center" style="background-color: var(--btn-default-bg); border-color: var(--input-border);">S 24</span>
+                <span class="h-7 px-2.5 rounded border text-body-sm inline-flex items-center" style="background-color: var(--btn-default-bg); border-color: var(--input-border);">M 28</span>
+                <span class="h-8 px-3 rounded border text-body-sm inline-flex items-center" style="background-color: var(--btn-default-bg); border-color: var(--input-border);">L 32</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块 D：表单与输入控件 -->
+      <section id="sec-controls" class="ds-module fa-card border rounded-md ds-card-pad flex flex-col gap-3" data-keywords="输入框 input 下拉选择 select 选择控件 表单 form 复选框 checkbox">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h2 class="fa-heading text-title-md font-semibold">表单与输入控件 Form Controls</h2>
+            <span class="fa-text-sub text-label-md">暗色复选框选中态采用 #343946 低饱和灰底 + #525866 边框 + #E5E7EB 勾号</span>
+          </div>
+        </div>
+
+        <div class="ds-dual-grid grid grid-cols-2 gap-3">
+          <!-- Light Form Controls -->
+          <div class="ds-light ds-sub-surface border rounded-md p-3 flex flex-col gap-2.5">
+            <div class="text-label-md font-medium" style="color: var(--text-sub);">亮色主题 Light</div>
+            <div class="grid grid-cols-3 gap-2 text-body-sm">
+              <input type="text" value placeholder="请输入模块名称" class="h-7 px-2.5 rounded border text-body-sm focus-visible:ring-2 focus-visible:ring-light-primary-container" style="background-color: var(--input-bg); border-color: var(--input-border); color: var(--text-main);">
+              <div class="h-7 px-2.5 rounded border flex items-center gap-1.5 ring-2 ring-light-primary-container/20" style="background-color: var(--input-bg); border-color: var(--primary);">
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-placeholder);">search</span>
+                <span class="text-body-sm">请求日志</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center justify-between font-fa-mono" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span>20</span>
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">unfold_more</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center justify-between" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span style="color: var(--text-placeholder);">请选择类型</span>
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">expand_more</span>
+              </div>
+              <div class="h-7 px-1.5 rounded border flex items-center gap-1 overflow-hidden" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span class="px-1.5 py-0.5 rounded-sm text-label-sm" style="background-color: var(--neutral-bg);">GET</span>
+                <span class="px-1.5 py-0.5 rounded-sm text-label-sm" style="background-color: var(--neutral-bg);">POST</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center justify-between font-fa-mono text-label-md" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span>2026-12-11</span>
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">calendar_today</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-label-md">
+              <div class="h-7 px-2 rounded border flex items-center justify-between font-fa-mono" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span>12-01 ~ 12-11</span>
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">date_range</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center justify-between" style="background-color: var(--input-bg); border-color: var(--danger); color: var(--danger);">
+                <span>校验失败：不能为空</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center cursor-not-allowed" style="background-color: var(--btn-disabled-bg); border-color: var(--border-line); color: var(--btn-disabled-text);">
+                <span>禁用状态 Disabled</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-12 gap-2 items-center">
+              <div class="col-span-5 h-11 px-2.5 py-1.5 rounded border text-label-md" style="background-color: var(--input-bg); border-color: var(--input-border); color: var(--text-placeholder);">文本域：请输入操作备注信息...</div>
+              <div class="col-span-7 flex items-center justify-between gap-3 text-body-sm px-2">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <span class="fa-chk checked"><span class="material-symbols-outlined text-label-sm">check</span></span>
+                  <span>已选中</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <span class="fa-chk"></span>
+                  <span>未选</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <span class="w-3.5 h-3.5 rounded-full border-4 inline-block bg-light-on-primary" style="border-color: var(--primary);"></span>
+                  <span>单选</span>
+                </label>
+                <div class="inline-flex items-center gap-1.5">
+                  <span class="w-8 h-5 rounded-full p-0.5 inline-flex items-center justify-end" style="background-color: var(--primary);"><span class="w-3.5 h-3.5 rounded-full bg-light-on-primary"></span></span>
+                  <span class="text-label-md">开启</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Form Controls -->
+          <div class="ds-dark ds-sub-surface border rounded-md p-3 flex flex-col gap-2.5">
+            <div class="text-label-md font-medium" style="color: var(--text-sub);">暗色主题 Dark</div>
+            <div class="grid grid-cols-3 gap-2 text-body-sm">
+              <input type="text" value placeholder="请输入模块名称" class="h-7 px-2.5 rounded border text-body-sm focus-visible:ring-2 focus-visible:ring-light-primary-container" style="background-color: var(--input-bg); border-color: var(--input-border); color: var(--text-main);">
+              <div class="h-7 px-2.5 rounded border flex items-center gap-1.5 ring-2 ring-light-primary-container/25" style="background-color: var(--input-bg); border-color: var(--primary);">
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-placeholder);">search</span>
+                <span class="text-body-sm">请求日志</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center justify-between font-fa-mono" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span>20</span>
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">unfold_more</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center justify-between" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span style="color: var(--text-placeholder);">请选择类型</span>
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">expand_more</span>
+              </div>
+              <div class="h-7 px-1.5 rounded border flex items-center gap-1 overflow-hidden" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span class="px-1.5 py-0.5 rounded-sm text-label-sm" style="background-color: var(--neutral-bg);">GET</span>
+                <span class="px-1.5 py-0.5 rounded-sm text-label-sm" style="background-color: var(--neutral-bg);">POST</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center justify-between font-fa-mono text-label-md" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span>2026-12-11</span>
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">calendar_today</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-label-md">
+              <div class="h-7 px-2 rounded border flex items-center justify-between font-fa-mono" style="background-color: var(--input-bg); border-color: var(--input-border);">
+                <span>12-01 ~ 12-11</span>
+                <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">date_range</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center justify-between" style="background-color: var(--input-bg); border-color: var(--danger); color: var(--danger);">
+                <span>校验失败：不能为空</span>
+              </div>
+              <div class="h-7 px-2.5 rounded border flex items-center cursor-not-allowed" style="background-color: var(--btn-disabled-bg); border-color: var(--border-line); color: var(--btn-disabled-text);">
+                <span>禁用状态 Disabled</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-12 gap-2 items-center">
+              <div class="col-span-5 h-11 px-2.5 py-1.5 rounded border text-label-md" style="background-color: var(--input-bg); border-color: var(--input-border); color: var(--text-placeholder);">文本域：请输入操作备注信息...</div>
+              <div class="col-span-7 flex items-center justify-between gap-3 text-body-sm px-2">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <span class="fa-chk checked"><span class="material-symbols-outlined text-label-sm">check</span></span>
+                  <span>已选中</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <span class="fa-chk"></span>
+                  <span>未选</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <span class="w-3.5 h-3.5 rounded-full border-4 inline-block bg-dark-background" style="border-color: var(--primary-text);"></span>
+                  <span>单选</span>
+                </label>
+                <div class="inline-flex items-center gap-1.5">
+                  <span class="w-8 h-5 rounded-full p-0.5 inline-flex items-center justify-end" style="background-color: var(--primary);"><span class="w-3.5 h-3.5 rounded-full bg-dark-on-surface"></span></span>
+                  <span class="text-label-md">开启</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块 E：标签与语义状态 Tag -->
+      <section id="sec-tag" class="ds-module fa-card border rounded-md ds-card-pad flex flex-col gap-2.5" data-keywords="标签 tag 语义状态 get post">
+        <div class="flex items-center justify-between">
+          <h2 class="fa-heading text-title-md font-semibold">标签与语义状态 Tag &amp; Status</h2>
+          <span class="fa-text-sub text-label-md">低饱和度浅底 + 高对比语义文字，避免实心高饱和色块</span>
+        </div>
+        <div class="ds-dual-grid grid grid-cols-2 gap-3">
+          <!-- Light Tags -->
+          <div class="ds-light ds-sub-surface border rounded-md px-3 py-2 flex items-center justify-between gap-1.5 whitespace-nowrap overflow-x-auto">
+            <span class="text-label-md font-medium" style="color: var(--text-sub);">Light</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--info-bg); color: var(--primary-text);">正常</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--success-bg); color: var(--success);">成功</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium inline-flex items-center gap-1" style="background-color: var(--info-bg); color: var(--primary-text);"><span class="w-1.5 h-1.5 rounded-full bg-light-primary-container"></span>运行中</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--neutral-bg); color: var(--text-sub);">等待中</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--warning-bg); color: var(--warning);">警告</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--danger-bg); color: var(--danger);">失败</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--neutral-bg); color: var(--text-placeholder);">已禁用</span>
+            <span class="px-1 py-0.5 rounded-sm font-fa-mono text-label-md font-medium" style="color: var(--success);">GET</span>
+            <span class="px-1 py-0.5 rounded-sm font-fa-mono text-label-md font-medium" style="color: var(--primary-text);">POST</span>
+          </div>
+          <!-- Dark Tags -->
+          <div class="ds-dark ds-sub-surface border rounded-md px-3 py-2 flex items-center justify-between gap-1.5 whitespace-nowrap overflow-x-auto">
+            <span class="text-label-md font-medium" style="color: var(--text-sub);">Dark</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--info-bg); color: var(--primary-text);">正常</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--success-bg); color: var(--success);">成功</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium inline-flex items-center gap-1" style="background-color: var(--info-bg); color: var(--primary-text);"><span class="w-1.5 h-1.5 rounded-full bg-dark-primary"></span>运行中</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--neutral-bg); color: var(--text-sub);">等待中</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--warning-bg); color: var(--warning);">警告</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--danger-bg); color: var(--danger);">失败</span>
+            <span class="px-1.5 py-0.5 rounded text-label-md font-medium" style="background-color: var(--neutral-bg); color: var(--text-placeholder);">已禁用</span>
+            <span class="px-1 py-0.5 rounded-sm font-fa-mono text-label-md font-medium" style="color: var(--success);">GET</span>
+            <span class="px-1 py-0.5 rounded-sm font-fa-mono text-label-md font-medium" style="color: var(--primary-text);">POST</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块 F：数据表格 Table & 分页 Pagination -->
+      <section id="sec-table" class="ds-module fa-card border rounded-md ds-card-pad flex flex-col gap-3" data-keywords="数据表格 table 分页 pagination 请求日志">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h2 class="fa-heading text-title-md font-semibold">数据表格与分页 Table &amp; Pagination</h2>
+            <span class="fa-text-sub text-label-md">参照 FaAdmin 请求日志台账 · 细横线分隔 · 固定操作列 · 滚动条置于分页上方</span>
+          </div>
+        </div>
+
+        <div class="ds-dual-grid grid grid-cols-2 gap-3">
+          <!-- Light Table -->
+          <div class="ds-light ds-surface border rounded-md overflow-hidden flex flex-col">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-body-sm whitespace-nowrap">
+                <thead>
+                  <tr class="ds-row-h border-b text-label-md font-medium" style="background-color: var(--bg-thead); border-color: var(--border-line); color: var(--text-sub);">
+                    <th class="px-2.5 w-8"><span class="fa-chk"></span></th>
+                    <th class="px-2.5">序号 <span class="material-symbols-outlined text-label-md">arrow_downward</span></th>
+                    <th class="px-2.5">模块</th>
+                    <th class="px-2.5">操作</th>
+                    <th class="px-2.5">请求方式</th>
+                    <th class="px-2.5">浏览器</th>
+                    <th class="px-2.5 text-right">请求大小</th>
+                    <th class="px-2.5 text-right">返回大小</th>
+                    <th class="px-2.5 text-right">耗时(ms)</th>
+                    <th class="px-2.5 text-right">返回码</th>
+                    <th class="px-2.5 text-right sticky right-0 border-l" style="background-color: var(--bg-thead); border-color: var(--border-line);">操作</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y" style="border-color: var(--border-line);">
+                  <tr class="ds-row-h" style="border-color: var(--border-line);">
+                    <td class="px-2.5"><span class="fa-chk"></span></td>
+                    <td class="px-2.5 font-fa-mono">11317</td>
+                    <td class="px-2.5">字典</td>
+                    <td class="px-2.5">获取枚举</td>
+                    <td class="px-2.5 font-fa-mono font-medium" style="color: var(--success);">GET</td>
+                    <td class="px-2.5">Chrome</td>
+                    <td class="px-2.5 text-right font-fa-mono">0 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">32 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">92</td>
+                    <td class="px-2.5 text-right font-fa-mono">200</td>
+                    <td class="px-2.5 text-right sticky right-0 border-l" style="background-color: var(--bg-base); border-color: var(--border-line);">
+                      <a href="#" class="mr-2" style="color: var(--primary-text);">查看</a><a href="#" style="color: var(--danger);">删除</a>
+                    </td>
+                  </tr>
+                  <tr class="ds-row-h" style="background-color: var(--bg-row-selected); border-color: var(--border-line);">
+                    <td class="px-2.5"><span class="fa-chk checked"><span class="material-symbols-outlined text-label-sm">check</span></span></td>
+                    <td class="px-2.5 font-fa-mono">11315</td>
+                    <td class="px-2.5">请求日志</td>
+                    <td class="px-2.5">分页查询（选中行）</td>
+                    <td class="px-2.5 font-fa-mono font-medium" style="color: var(--primary-text);">POST</td>
+                    <td class="px-2.5">Chrome</td>
+                    <td class="px-2.5 text-right font-fa-mono">128 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">21 KB</td>
+                    <td class="px-2.5 text-right font-fa-mono">161</td>
+                    <td class="px-2.5 text-right font-fa-mono">200</td>
+                    <td class="px-2.5 text-right sticky right-0 border-l" style="background-color: var(--bg-row-selected); border-color: var(--border-line);">
+                      <a href="#" class="mr-2" style="color: var(--primary-text);">查看</a><a href="#" style="color: var(--danger);">删除</a>
+                    </td>
+                  </tr>
+                  <tr class="ds-row-h" style="background-color: var(--bg-row-hover); border-color: var(--border-line);">
+                    <td class="px-2.5"><span class="fa-chk"></span></td>
+                    <td class="px-2.5 font-fa-mono">11313</td>
+                    <td class="px-2.5">文件</td>
+                    <td class="px-2.5">图片缩略图（悬停行）</td>
+                    <td class="px-2.5 font-fa-mono font-medium" style="color: var(--success);">GET</td>
+                    <td class="px-2.5" style="color: var(--text-sub);">-</td>
+                    <td class="px-2.5 text-right font-fa-mono">0 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">0 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">14</td>
+                    <td class="px-2.5 text-right font-fa-mono">200</td>
+                    <td class="px-2.5 text-right sticky right-0 border-l" style="background-color: var(--bg-row-hover); border-color: var(--border-line);">
+                      <a href="#" class="mr-2" style="color: var(--primary-text);">查看</a><a href="#" style="color: var(--danger);">删除</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fa-scrollbar-track"><div class="fa-scrollbar-thumb"></div></div>
+            <div class="px-3 py-2 flex items-center justify-between gap-2 text-label-md" style="color: var(--text-sub);">
+              <span>共 <strong class="font-fa-mono" style="color: var(--text-main);">11315</strong> 条</span>
+              <div class="flex items-center gap-1 font-fa-mono">
+                <span class="w-6 h-6 rounded border inline-flex items-center justify-center" style="border-color: var(--border-line);">‹</span>
+                <span class="w-6 h-6 rounded text-light-on-primary inline-flex items-center justify-center" style="background-color: var(--primary);">1</span>
+                <span class="w-6 h-6 rounded inline-flex items-center justify-center">2</span>
+                <span class="w-6 h-6 rounded inline-flex items-center justify-center">3</span>
+                <span class="px-1">...</span>
+                <span class="px-1.5 h-6 rounded inline-flex items-center justify-center">566</span>
+                <span class="w-6 h-6 rounded border inline-flex items-center justify-center" style="border-color: var(--border-line);">›</span>
+                <span class="ml-1.5 h-6 px-2 rounded border inline-flex items-center" style="border-color: var(--input-border);">20 条/页</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Table -->
+          <div class="ds-dark ds-surface border rounded-md overflow-hidden flex flex-col">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-body-sm whitespace-nowrap">
+                <thead>
+                  <tr class="ds-row-h border-b text-label-md font-medium" style="background-color: var(--bg-thead); border-color: var(--border-line); color: var(--text-sub);">
+                    <th class="px-2.5 w-8"><span class="fa-chk"></span></th>
+                    <th class="px-2.5">序号 <span class="material-symbols-outlined text-label-md">arrow_downward</span></th>
+                    <th class="px-2.5">模块</th>
+                    <th class="px-2.5">操作</th>
+                    <th class="px-2.5">请求方式</th>
+                    <th class="px-2.5">浏览器</th>
+                    <th class="px-2.5 text-right">请求大小</th>
+                    <th class="px-2.5 text-right">返回大小</th>
+                    <th class="px-2.5 text-right">耗时(ms)</th>
+                    <th class="px-2.5 text-right">返回码</th>
+                    <th class="px-2.5 text-right sticky right-0 border-l" style="background-color: var(--bg-thead); border-color: var(--border-line);">操作</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y" style="border-color: var(--border-line);">
+                  <tr class="ds-row-h" style="border-color: var(--border-line);">
+                    <td class="px-2.5"><span class="fa-chk"></span></td>
+                    <td class="px-2.5 font-fa-mono">11317</td>
+                    <td class="px-2.5">字典</td>
+                    <td class="px-2.5">获取枚举</td>
+                    <td class="px-2.5 font-fa-mono font-medium" style="color: var(--success);">GET</td>
+                    <td class="px-2.5">Chrome</td>
+                    <td class="px-2.5 text-right font-fa-mono">0 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">32 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">92</td>
+                    <td class="px-2.5 text-right font-fa-mono">200</td>
+                    <td class="px-2.5 text-right sticky right-0 border-l" style="background-color: var(--bg-base); border-color: var(--border-line);">
+                      <a href="#" class="mr-2" style="color: var(--primary-text);">查看</a><a href="#" style="color: var(--danger);">删除</a>
+                    </td>
+                  </tr>
+                  <tr class="ds-row-h" style="background-color: var(--bg-row-selected); border-color: var(--border-line);">
+                    <td class="px-2.5"><span class="fa-chk checked"><span class="material-symbols-outlined text-label-sm">check</span></span></td>
+                    <td class="px-2.5 font-fa-mono">11315</td>
+                    <td class="px-2.5">请求日志</td>
+                    <td class="px-2.5">分页查询（选中行）</td>
+                    <td class="px-2.5 font-fa-mono font-medium" style="color: var(--primary-text);">POST</td>
+                    <td class="px-2.5">Chrome</td>
+                    <td class="px-2.5 text-right font-fa-mono">128 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">21 KB</td>
+                    <td class="px-2.5 text-right font-fa-mono">161</td>
+                    <td class="px-2.5 text-right font-fa-mono">200</td>
+                    <td class="px-2.5 text-right sticky right-0 border-l" style="background-color: var(--bg-row-selected); border-color: var(--border-line);">
+                      <a href="#" class="mr-2" style="color: var(--primary-text);">查看</a><a href="#" style="color: var(--danger);">删除</a>
+                    </td>
+                  </tr>
+                  <tr class="ds-row-h" style="background-color: var(--bg-row-hover); border-color: var(--border-line);">
+                    <td class="px-2.5"><span class="fa-chk"></span></td>
+                    <td class="px-2.5 font-fa-mono">11313</td>
+                    <td class="px-2.5">文件</td>
+                    <td class="px-2.5">图片缩略图（悬停行）</td>
+                    <td class="px-2.5 font-fa-mono font-medium" style="color: var(--success);">GET</td>
+                    <td class="px-2.5" style="color: var(--text-sub);">-</td>
+                    <td class="px-2.5 text-right font-fa-mono">0 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">0 B</td>
+                    <td class="px-2.5 text-right font-fa-mono">14</td>
+                    <td class="px-2.5 text-right font-fa-mono">200</td>
+                    <td class="px-2.5 text-right sticky right-0 border-l" style="background-color: var(--bg-row-hover); border-color: var(--border-line);">
+                      <a href="#" class="mr-2" style="color: var(--primary-text);">查看</a><a href="#" style="color: var(--danger);">删除</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fa-scrollbar-track"><div class="fa-scrollbar-thumb"></div></div>
+            <div class="px-3 py-2 flex items-center justify-between gap-2 text-label-md" style="color: var(--text-sub);">
+              <span>共 <strong class="font-fa-mono" style="color: var(--text-main);">11315</strong> 条</span>
+              <div class="flex items-center gap-1 font-fa-mono">
+                <span class="w-6 h-6 rounded border inline-flex items-center justify-center" style="border-color: var(--border-line);">‹</span>
+                <span class="w-6 h-6 rounded text-light-on-primary inline-flex items-center justify-center" style="background-color: var(--primary);">1</span>
+                <span class="w-6 h-6 rounded inline-flex items-center justify-center">2</span>
+                <span class="w-6 h-6 rounded inline-flex items-center justify-center">3</span>
+                <span class="px-1">...</span>
+                <span class="px-1.5 h-6 rounded inline-flex items-center justify-center">566</span>
+                <span class="w-6 h-6 rounded border inline-flex items-center justify-center" style="border-color: var(--border-line);">›</span>
+                <span class="ml-1.5 h-6 px-2 rounded border inline-flex items-center" style="border-color: var(--input-border);">20 条/页</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块 G：导航及 Tab 标签页 Navigation & Tabs -->
+      <section id="sec-tabs" class="ds-module fa-card border rounded-md ds-card-pad flex flex-col gap-3" data-keywords="标签页 tabs 树形组件 tree 导航 segmented 面包屑">
+        <div class="flex items-center justify-between">
+          <h2 class="fa-heading text-title-md font-semibold">导航及 Tab 标签页 Navigation &amp; Tree</h2>
+          <span class="fa-text-sub text-label-md">Tab 选中态：低饱和浅蓝底 + 2px 底部指示线</span>
+        </div>
+
+        <div class="ds-dual-grid grid grid-cols-2 gap-3">
+          <!-- Light Nav -->
+          <div class="ds-light ds-sub-surface border rounded-md p-3 flex flex-col gap-2.5 text-body-sm">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-line);">
+              <div class="flex items-center gap-1.5">
+                <span class="h-6 px-2 rounded inline-flex items-center" style="color: var(--text-sub);">首页</span>
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center font-medium" style="background-color: var(--primary);">系统设置</span>
+              </div>
+              <div class="text-label-md flex items-center gap-1" style="color: var(--text-sub);">
+                <span>系统管理</span><span>/</span><span style="color: var(--text-main);">请求日志</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 border-b w-full" style="border-color: var(--border-line);">
+                <span class="h-7 px-2.5 text-label-md inline-flex items-center" style="color: var(--text-sub);">工作台</span>
+                <span class="h-7 px-2.5 text-label-md font-medium inline-flex items-center gap-1 border-b-2" style="background-color: var(--bg-row-hover); color: var(--primary-text); border-color: var(--primary);">请求日志 <span class="material-symbols-outlined text-label-md">close</span></span>
+                <span class="h-7 px-2.5 text-label-md inline-flex items-center" style="color: var(--text-sub);">系统配置</span>
+              </div>
+              <div class="p-0.5 rounded border inline-flex items-center text-label-md shrink-0" style="background-color: var(--bg-base); border-color: var(--border-line);">
+                <span class="px-2 py-0.5 rounded-sm font-medium" style="background-color: var(--bg-menu-active); color: var(--primary-text);">全部</span>
+                <span class="px-2 py-0.5" style="color: var(--text-sub);">异常</span>
+              </div>
+            </div>
+            <div class="border rounded p-2 flex flex-col gap-1 text-label-md" style="background-color: var(--bg-base); border-color: var(--border-line);">
+              <div class="flex items-center gap-1.5 px-2 py-1 font-medium"><span class="material-symbols-outlined text-title-sm">expand_more</span><span>系统管理</span></div>
+              <div class="flex items-center gap-1.5 pl-6 pr-2 py-1 rounded font-medium" style="background-color: var(--bg-menu-active); color: var(--primary-text);"><span class="material-symbols-outlined text-title-sm">http</span><span>请求日志</span></div>
+              <div class="flex items-center gap-1.5 pl-6 pr-2 py-1" style="color: var(--text-sub);"><span class="material-symbols-outlined text-title-sm">menu</span><span>菜单管理</span></div>
+            </div>
+          </div>
+
+          <!-- Dark Nav -->
+          <div class="ds-dark ds-sub-surface border rounded-md p-3 flex flex-col gap-2.5 text-body-sm">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-line);">
+              <div class="flex items-center gap-1.5">
+                <span class="h-6 px-2 rounded inline-flex items-center" style="color: var(--text-sub);">首页</span>
+                <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center font-medium" style="background-color: var(--primary);">系统设置</span>
+              </div>
+              <div class="text-label-md flex items-center gap-1" style="color: var(--text-sub);">
+                <span>系统管理</span><span>/</span><span style="color: var(--text-main);">请求日志</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 border-b w-full" style="border-color: var(--border-line);">
+                <span class="h-7 px-2.5 text-label-md inline-flex items-center" style="color: var(--text-sub);">工作台</span>
+                <span class="h-7 px-2.5 text-label-md font-medium inline-flex items-center gap-1 border-b-2" style="background-color: var(--bg-row-hover); color: var(--primary-text); border-color: var(--primary);">请求日志 <span class="material-symbols-outlined text-label-md">close</span></span>
+                <span class="h-7 px-2.5 text-label-md inline-flex items-center" style="color: var(--text-sub);">系统配置</span>
+              </div>
+              <div class="p-0.5 rounded border inline-flex items-center text-label-md shrink-0" style="background-color: var(--bg-base); border-color: var(--border-line);">
+                <span class="px-2 py-0.5 rounded-sm font-medium" style="background-color: var(--bg-menu-active); color: var(--primary-text);">全部</span>
+                <span class="px-2 py-0.5" style="color: var(--text-sub);">异常</span>
+              </div>
+            </div>
+            <div class="border rounded p-2 flex flex-col gap-1 text-label-md" style="background-color: var(--bg-base); border-color: var(--border-line);">
+              <div class="flex items-center gap-1.5 px-2 py-1 font-medium"><span class="material-symbols-outlined text-title-sm">expand_more</span><span>系统管理</span></div>
+              <div class="flex items-center gap-1.5 pl-6 pr-2 py-1 rounded font-medium" style="background-color: var(--bg-menu-active); color: var(--primary-text);"><span class="material-symbols-outlined text-title-sm">http</span><span>请求日志</span></div>
+              <div class="flex items-center gap-1.5 pl-6 pr-2 py-1" style="color: var(--text-sub);"><span class="material-symbols-outlined text-title-sm">menu</span><span>菜单管理</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块 H：浮层与反馈组件 Overlays & Feedback -->
+      <section id="sec-feedback" class="ds-module fa-card border rounded-md ds-card-pad flex flex-col gap-3" data-keywords="弹窗 modal 抽屉 drawer 消息反馈 dropdown popover tooltip message notification alert">
+        <div class="flex items-center justify-between">
+          <h2 class="fa-heading text-title-md font-semibold">浮层与反馈组件 Overlays &amp; Feedback</h2>
+          <span class="fa-text-sub text-label-md">Drawer 参照「自定义表格字段」· 严格继承对应主题浮层底色与边框</span>
+        </div>
+
+        <div class="ds-dual-grid grid grid-cols-2 gap-3">
+          <!-- Light Overlays -->
+          <div class="ds-light ds-sub-surface border rounded-md p-3 flex flex-col gap-2.5">
+            <div class="grid grid-cols-12 gap-2.5">
+              <div class="col-span-6 flex flex-col gap-2">
+                <div class="border rounded-md p-2.5 flex flex-col gap-2" style="background-color: var(--bg-float); border-color: var(--border-line);">
+                  <div class="flex items-center justify-between text-body-sm font-semibold"><span>确认删除日志</span><span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">close</span></div>
+                  <p class="text-label-md" style="color: var(--text-sub);">删除后不可恢复，是否确认清理所选 3 条请求记录？</p>
+                  <div class="flex items-center justify-end gap-1.5">
+                    <span class="h-6 px-2 rounded border text-label-md inline-flex items-center" style="border-color: var(--input-border);">取消</span>
+                    <span class="h-6 px-2 rounded text-light-on-primary text-label-md inline-flex items-center" style="background-color: var(--danger);">删除</span>
+                  </div>
+                </div>
+                <div class="px-2.5 py-1.5 rounded border text-label-md flex items-center gap-1.5" style="background-color: var(--success-bg); border-color: var(--border-line); color: var(--success);">
+                  <span class="material-symbols-outlined text-title-sm">check_circle</span><span>Message：配置已保存并生效</span>
+                </div>
+                <div class="px-2.5 py-1.5 rounded border text-label-md flex items-center justify-between gap-2" style="background-color: var(--warning-bg); border-color: var(--border-line); color: var(--warning);">
+                  <span>Alert：存在 2 条未处理预警</span>
+                  <span class="px-1.5 py-0.5 rounded-sm text-label-sm shrink-0" style="background-color: var(--tooltip-bg); color: var(--tooltip-text);">Tooltip</span>
+                </div>
+              </div>
+
+              <div class="col-span-6 border rounded-md flex flex-col justify-between overflow-hidden" style="background-color: var(--bg-float); border-color: var(--border-line);">
+                <div class="px-2.5 py-2 border-b flex items-center justify-between text-body-sm font-semibold" style="border-color: var(--border-line);">
+                  <span>自定义表格字段 (Drawer)</span>
+                  <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">close</span>
+                </div>
+                <div class="p-2 flex flex-col gap-1.5 text-label-md">
+                  <div class="h-6 px-2 rounded border flex items-center gap-1" style="background-color: var(--input-bg); border-color: var(--input-border); color: var(--text-placeholder);">
+                    <span class="material-symbols-outlined text-body-sm">search</span><span>搜索字段...</span>
+                  </div>
+                  <div class="flex items-center justify-between py-0.5">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm" style="color: var(--text-sub);">drag_indicator</span><span class="fa-chk checked"><span class="material-symbols-outlined text-label-sm">check</span></span>模块</span>
+                    <span class="h-5 w-12 px-1.5 rounded-sm border font-fa-mono text-label-sm inline-flex items-center justify-end" style="border-color: var(--input-border);">120</span>
+                  </div>
+                  <div class="flex items-center justify-between py-0.5">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm" style="color: var(--text-sub);">drag_indicator</span><span class="fa-chk checked"><span class="material-symbols-outlined text-label-sm">check</span></span>耗时(ms)</span>
+                    <span class="h-5 w-12 px-1.5 rounded-sm border font-fa-mono text-label-sm inline-flex items-center justify-end" style="border-color: var(--input-border);">90</span>
+                  </div>
+                </div>
+                <div class="px-2.5 py-1.5 border-t flex items-center justify-between text-label-md" style="border-color: var(--border-line); background-color: var(--bg-sub);">
+                  <span style="color: var(--text-sub);">恢复默认</span>
+                  <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center" style="background-color: var(--primary);">确定</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dark Overlays -->
+          <div class="ds-dark ds-sub-surface border rounded-md p-3 flex flex-col gap-2.5">
+            <div class="grid grid-cols-12 gap-2.5">
+              <div class="col-span-6 flex flex-col gap-2">
+                <div class="border rounded-md p-2.5 flex flex-col gap-2" style="background-color: var(--bg-float); border-color: var(--border-line);">
+                  <div class="flex items-center justify-between text-body-sm font-semibold"><span>确认删除日志</span><span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">close</span></div>
+                  <p class="text-label-md" style="color: var(--text-sub);">删除后不可恢复，是否确认清理所选 3 条请求记录？</p>
+                  <div class="flex items-center justify-end gap-1.5">
+                    <span class="h-6 px-2 rounded border text-label-md inline-flex items-center" style="border-color: var(--input-border);">取消</span>
+                    <span class="h-6 px-2 rounded text-light-on-primary text-label-md inline-flex items-center bg-light-error">删除</span>
+                  </div>
+                </div>
+                <div class="px-2.5 py-1.5 rounded border text-label-md flex items-center gap-1.5" style="background-color: var(--success-bg); border-color: var(--border-line); color: var(--success);">
+                  <span class="material-symbols-outlined text-title-sm">check_circle</span><span>Message：配置已保存并生效</span>
+                </div>
+                <div class="px-2.5 py-1.5 rounded border text-label-md flex items-center justify-between gap-2" style="background-color: var(--warning-bg); border-color: var(--border-line); color: var(--warning);">
+                  <span>Alert：存在 2 条未处理预警</span>
+                  <span class="px-1.5 py-0.5 rounded-sm text-label-sm shrink-0" style="background-color: var(--tooltip-bg); color: var(--tooltip-text);">Tooltip</span>
+                </div>
+              </div>
+
+              <div class="col-span-6 border rounded-md flex flex-col justify-between overflow-hidden" style="background-color: var(--bg-float); border-color: var(--border-line);">
+                <div class="px-2.5 py-2 border-b flex items-center justify-between text-body-sm font-semibold" style="border-color: var(--border-line);">
+                  <span>自定义表格字段 (Drawer)</span>
+                  <span class="material-symbols-outlined text-title-sm" style="color: var(--text-sub);">close</span>
+                </div>
+                <div class="p-2 flex flex-col gap-1.5 text-label-md">
+                  <div class="h-6 px-2 rounded border flex items-center gap-1" style="background-color: var(--input-bg); border-color: var(--input-border); color: var(--text-placeholder);">
+                    <span class="material-symbols-outlined text-body-sm">search</span><span>搜索字段...</span>
+                  </div>
+                  <div class="flex items-center justify-between py-0.5">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm" style="color: var(--text-sub);">drag_indicator</span><span class="fa-chk checked"><span class="material-symbols-outlined text-label-sm">check</span></span>模块</span>
+                    <span class="h-5 w-12 px-1.5 rounded-sm border font-fa-mono text-label-sm inline-flex items-center justify-end" style="border-color: var(--input-border);">120</span>
+                  </div>
+                  <div class="flex items-center justify-between py-0.5">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-sm" style="color: var(--text-sub);">drag_indicator</span><span class="fa-chk checked"><span class="material-symbols-outlined text-label-sm">check</span></span>耗时(ms)</span>
+                    <span class="h-5 w-12 px-1.5 rounded-sm border font-fa-mono text-label-sm inline-flex items-center justify-end" style="border-color: var(--input-border);">90</span>
+                  </div>
+                </div>
+                <div class="px-2.5 py-1.5 border-t flex items-center justify-between text-label-md" style="border-color: var(--border-line); background-color: var(--bg-sub);">
+                  <span style="color: var(--text-sub);">恢复默认</span>
+                  <span class="h-6 px-2.5 rounded text-light-on-primary inline-flex items-center" style="background-color: var(--primary);">确定</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 页面布局模板 Layout Template -->
+      <section id="sec-layout" class="ds-module fa-card border rounded-md ds-card-pad flex items-center justify-between gap-4" data-keywords="页面布局模板 layout template">
+        <div class="flex flex-col gap-1">
+          <h2 class="fa-heading text-title-md font-semibold">页面布局模板 Layout Template</h2>
+          <span class="fa-text-sub text-label-md">标准后台台账结构：48px 顶部导航 + 200px 左侧菜单 + 32px 多页签栏 + 紧凑查询条 + 通栏数据表格 + 底部分页。</span>
+        </div>
+        <div class="fa-text-main flex items-center gap-2 text-label-md font-fa-mono shrink-0">
+          <span class="fa-subbox px-2 py-1 rounded border">Header 48px</span>
+          <span class="fa-subbox px-2 py-1 rounded border">Sidebar 200px</span>
+          <span class="fa-subbox px-2 py-1 rounded border">TabBar 32px</span>
+          <span class="fa-badge-info px-2 py-1 rounded border border-light-primary-container/30">Table + Pagination</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Copy Feedback -->
+  <div id="copy-toast" class="fa-toast hidden fixed bottom-5 right-5 z-50 px-3 py-1.5 rounded text-label-md font-fa-mono">
+    已复制色值
+  </div>
+
+  <script>
+    (function () {
+      const tokens = [
+        { name: '品牌主色', token: '--fa-primary', light: '#2563EB', dark: '#2563EB' },
+        { name: '基础背景', token: '--fa-bg-base', light: '#FFFFFF', dark: '#13141C' },
+        { name: '次级背景', token: '--fa-bg-sub', light: '#F5F7FA', dark: '#181922' },
+        { name: '浮层背景', token: '--fa-bg-float', light: '#FFFFFF', dark: '#181922' },
+        { name: '表头背景', token: '--fa-bg-thead', light: '#F0F3F7', dark: '#1E202A' },
+        { name: '菜单选中背景', token: '--fa-menu-active', light: '#DBEAFE', dark: '#1C2E52' },
+        { name: '列表选中背景', token: '--fa-row-selected', light: '#F5F9FF', dark: '#1B2333' },
+        { name: '列表悬停背景', token: '--fa-row-hover', light: '#EAF2FF', dark: '#222D42' },
+        { name: '主要文字', token: '--fa-text-main', light: '#334155', dark: '#E0E2E9' },
+        { name: '次要文字', token: '--fa-text-sub', light: '#64748B', dark: '#A0A5B3' },
+        { name: '占位文字', token: '--fa-text-placeholder', light: '#737B89', dark: '#858995' },
+        { name: '输入框背景', token: '--fa-input-bg', light: '#FFFFFF', dark: '#13141C' },
+        { name: '输入框边框', token: '--fa-input-border', light: '#B8C2CF', dark: '#41444F' },
+        { name: '分隔线', token: '--fa-border-line', light: '#E8ECF1', dark: '#2C2E38' },
+        { name: '成功色', token: '--fa-success', light: '#15803D', dark: '#86BBA6' },
+        { name: '警告色', token: '--fa-warning', light: '#B45309', dark: '#FBBF24' },
+        { name: '危险色', token: '--fa-danger', light: '#DC2626', dark: '#F87171' }
+      ];
+
+      const grid = document.getElementById('color-token-grid');
+      const toast = document.getElementById('copy-toast');
+      let toastTimer = null;
+
+      function showToast(text) {
+        if (!toast) return;
+        toast.textContent = text;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 1500);
+      }
+
+      if (grid) {
+        tokens.forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'fa-subbox border rounded p-2 flex flex-col gap-1.5';
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-1">' +
+              '<span class="fa-text-main text-label-md font-medium truncate">' + item.name + '</span>' +
+              '<button type="button" data-copy="' + item.light + ' / ' + item.dark + '" class="fa-text-sub inline-flex items-center" title="复制色值">' +
+                '<span class="material-symbols-outlined text-body-sm">content_copy</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-1">' +
+              '<div class="flex items-center gap-1">' +
+                '<span class="w-4 h-4 rounded-sm border border-light-outline-variant shrink-0" style="background-color:' + item.light + '"></span>' +
+                '<span class="fa-text-main font-fa-mono text-label-sm">' + item.light + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-1">' +
+                '<span class="w-4 h-4 rounded-sm border border-dark-outline-variant shrink-0" style="background-color:' + item.dark + '"></span>' +
+                '<span class="fa-text-sub font-fa-mono text-label-sm">' + item.dark + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="fa-text-sub font-fa-mono text-label-sm truncate">' + item.token + '</div>';
+          grid.appendChild(card);
+        });
+
+        grid.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-copy]');
+          if (!btn) return;
+          const val = btn.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).catch(function () {});
+          }
+          showToast('已复制: ' + val);
+        });
+      }
+
+      const viewBtns = document.querySelectorAll('[data-view-btn]');
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-view-btn');
+          document.body.setAttribute('data-theme-view', mode);
+          document.body.classList.toggle('app-dark', mode === 'dark');
+          viewBtns.forEach(function (b) {
+            const active = b.getAttribute('data-view-btn') === mode;
+            b.className = active
+              ? 'fa-seg-active h-6 px-2.5 rounded-sm text-label-md font-medium inline-flex items-center gap-1 transition-colors'
+              : 'fa-seg-idle h-6 px-2.5 rounded-sm text-label-md font-medium inline-flex items-center gap-1 transition-colors';
+          });
+        });
+      });
+
+      const densityBtns = document.querySelectorAll('[data-density-btn]');
+      densityBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const density = btn.getAttribute('data-density-btn');
+          document.body.setAttribute('data-density', density);
+          densityBtns.forEach(function (b) {
+            const active = b.getAttribute('data-density-btn') === density;
+            b.className = active
+              ? 'fa-seg-active h-6 px-2 rounded-sm text-label-md font-medium transition-colors'
+              : 'fa-seg-idle h-6 px-2 rounded-sm text-label-md font-medium transition-colors';
+          });
+        });
+      });
+
+      const navItems = document.querySelectorAll('.ds-nav-item');
+      navItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          navItems.forEach(function (n) {
+            n.className = 'ds-nav-item fa-nav-idle h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors';
+          });
+          item.className = 'ds-nav-item fa-nav-active h-7 px-2.5 rounded-sm text-body-sm flex items-center justify-between transition-colors';
+        });
+      });
+
+      const searchInput = document.getElementById('ds-search-input');
+      const modules = document.querySelectorAll('.ds-module');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const q = searchInput.value.trim().toLowerCase();
+          modules.forEach(function (mod) {
+            if (!q) {
+              mod.classList.remove('hidden');
+              return;
+            }
+            const kw = (mod.getAttribute('data-keywords') || '') + ' ' + mod.textContent;
+            mod.classList.toggle('hidden', kw.toLowerCase().indexOf(q) === -1);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

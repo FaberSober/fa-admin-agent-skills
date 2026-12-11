@@ -1,0 +1,29 @@
+---
+name: fa-compact-admin-ui
+description: 为高信息密度的后台、运营控制台和桌面管理工具设计、实现或审查紧凑界面。适用于 Web 和原生桌面端的明暗主题、设计 Token、数据表格、表单、导航和浮层，兼容宿主项目现有组件体系。
+---
+
+# FA 紧凑界面设计规范
+
+采用冷灰中性色、蓝色主操作、清晰的层级和紧凑密度。保持同一界面中控件尺寸一致，留出足够空间显示文字、交互状态和键盘焦点。使用明暗主题共用的语义 Token，区分实心主按钮底色、按钮前景、链接文字、选中背景和焦点。
+
+## 使用方式
+
+1. 确认目标平台、页面范围和宿主项目已有的组件、主题与布局。将设计语义映射到已有变量或平台主题资源。发现与全局规则有冲突时，说明影响，按当前任务授权范围调整。
+2. 按下表读取所需参考。优先复用能够表达所需视觉和交互状态的宿主组件。表格、导航和浮层按任务需要采用对应模式。
+3. 对照相关验收项检查代表性页面及交互。可运行时验证实际状态，记录已验证的平台与主题，以及无法验证的场景。仅审查时报告发现。
+
+## 按需读取
+
+| 任务 | 参考 |
+|---|---|
+| 主题与色彩 | [语义 Token](references/design-tokens.md)、[暗色主题](references/dark-mode.md) |
+| 密度、文字与图标 | [排版](references/typography.md)、[尺寸与间距](references/spacing.md) |
+| 表单、导航、浮层、反馈 | [组件](references/components.md) |
+| 数据台账和分页 | [表格](references/table.md) |
+| 页面结构和滚动区域 | [布局](references/layout.md) |
+| Web 实现，包括基于浏览器渲染的桌面应用 | [Web CSS 映射](references/implementations/web-css.md) |
+| 原生桌面控件与系统主题 | [桌面端映射](references/implementations/native-desktop.md) |
+| 验收或核对原型差异 | [视觉检查](references/review-checklist.md)、[设计决策](references/token-decisions.md) |
+
+[截图](assets/design-system.webp)和[原始 Stitch HTML](assets/design-system.html)用于视觉对照。具体语义与设计值以参考文档为准。

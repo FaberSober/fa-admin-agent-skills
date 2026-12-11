@@ -1,0 +1,4 @@
+interface:
+  display_name: "FA 紧凑界面设计规范"
+  short_description: "为 Web 和桌面管理界面统一明暗主题、密度与组件交互状态"
+  default_prompt: "使用 $fa-compact-admin-ui 按宿主项目的组件和主题实现或审查当前界面。"
