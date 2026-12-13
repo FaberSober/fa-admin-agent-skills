@@ -51,6 +51,7 @@ public class XxxController extends BaseController<XxxBiz, Xxx, Integer> {
 | all | GET `/all` | 全部列表 |
 | list | POST `/list` | 条件列表 |
 | listN | POST `/listN?topN=` | 前 N 条 |
+| options | POST `/options` | 查询已配置显示字段的下拉选项 |
 | mineList | POST `/mineList` | 当前用户列表 |
 | count | POST `/count` | 条件计数 |
 | page | POST `/page` | 分页（`TableRet`） |
@@ -58,6 +59,28 @@ public class XxxController extends BaseController<XxxBiz, Xxx, Integer> {
 | exportExcel | POST `/exportExcel` | 导出 |
 | exportTplExcel | POST `/exportTplExcel` | 下载导入模板 |
 | importExcel | POST `/importExcel` | 导入 |
+
+## 通用下拉选项 options
+
+业务表单只需要主键和显示名称时，先确认当前项目的 `BaseReadController` 已提供 `POST /options`。`BaseController` 和 `BaseTreeController` 直接继承该端点。
+
+1. 确认实体有 MyBatis-Plus 主键。用 `@FaOptionLabel` 标记唯一的非主键持久化 `String` 字段。不要根据字段名猜测显示字段。
+2. 需要关键字搜索时，在参与 `search` 的字段上使用 `@SqlSearch`。显示字段和搜索字段独立配置。
+3. 检查数据可见范围。选项查询经过 `BaseBiz.parseQuery`，只查询主键和显示字段，不经过自定义 `list()` 或数据装饰方法。仅在这些方法中实现过滤的资源，需先确认选项查询也满足业务限制。
+4. 验证 `query` 过滤、`search` 搜索、`sorter` 排序和主键类型。默认主键升序，最多返回 `CommonConstants.QUERY_MAX_COUNT` 条，不按 `current` 和 `pageSize` 翻页。
+
+以会议室实体为例：
+
+```java
+@TableId(type = IdType.AUTO)
+private Long id;
+
+@FaOptionLabel
+@SqlSearch
+private String name;
+```
+
+`POST /api/oa/meetingRoom/options` 传 `{"query":{"status":1},"search":"第一"}`，返回 `Ret<List<SelectOption>>`，其中 `data` 形如 `[{"value":7,"label":"第一会议室"}]`。未配置或配置不合法时返回业务错误。不要另写同名端点或修改旧版 `FaOption`、`DictOption` 的响应结构。
 
 ## BaseTreeController 额外端点
 

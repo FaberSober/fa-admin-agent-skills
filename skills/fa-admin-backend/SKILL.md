@@ -25,7 +25,7 @@ description: >
 | 主题 | 文档 |
 | --- | --- |
 | 新建模块端到端步骤 | [crud/new-module.md](references/crud/new-module.md) |
-| Controller、基类端点、响应、日志 | [crud/controller.md](references/crud/controller.md) |
+| Controller、基类端点、下拉选项 options、响应、日志 | [crud/controller.md](references/crud/controller.md) |
 | Entity、字段注解、树形注解 | [crud/entity.md](references/crud/entity.md) |
 | DDL、版本升级 SQL | [data/ddl.md](references/data/ddl.md) |
 | 菜单段位表 | [data/menu.md](references/data/menu.md) |

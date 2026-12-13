@@ -23,7 +23,7 @@ description: >
 | BaseBizTable 表格、列生成器、组合查询 | [pages/table.md](references/pages/table.md) |
 | 紧凑列表布局、查询栏、表格密度、底部分页 | [pages/list-layout.md](references/pages/list-layout.md) |
 | Form 表单、InputNumber、Switch | [pages/form.md](references/pages/form.md) |
-| Select/SearchSelect 选择器 | [pages/select.md](references/pages/select.md) |
+| Select/SearchSelect 选择器、下拉选项 options | [pages/select.md](references/pages/select.md) |
 | FolderTree 目录侧栏、Tree/Cascader 树选择 | [pages/tree.md](references/pages/tree.md) |
 | 日期处理 | [pages/date.md](references/pages/date.md) |
 | Loading 请求状态 | [pages/loading.md](references/pages/loading.md) |
