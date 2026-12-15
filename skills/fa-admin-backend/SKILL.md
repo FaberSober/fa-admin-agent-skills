@@ -6,15 +6,18 @@ description: >
 
 # FA Admin 后端
 
-## 常用场景：新增一张业务表 CRUD
+## 普通业务开发必须执行
 
-1. 定库类型（mysql/postgre），写双份 DDL 和菜单 SQL。→ [references/data/ddl.md](references/data/ddl.md)
-2. 写 Entity（继承 `BaseDelEntity`）。→ [references/crud/entity.md](references/crud/entity.md)
-3. 写 Mapper（继承 `FaBaseMapper`）和 Biz（继承 `BaseBiz`/`BaseTreeBiz`）。→ [references/data/mapper-biz.md](references/data/mapper-biz.md)
-4. 写 Controller（继承 `BaseController`/`BaseTreeController`，尽量空类体）。→ [references/crud/controller.md](references/crud/controller.md)
-5. 编译目标模块，检查泛型 Key、路径、基类继承是否一致。
+项目质量优先。先按业务资源分类，再确定实现方案。AI、审批、导入等专用动作不改变同模块普通业务表的开发要求。未明确允许的偏离必须先说明原因和风险并取得确认。
 
-完整端到端步骤见 [references/crud/new-module.md](references/crud/new-module.md)。
+1. 新增业务表或 CRUD 前，依次核对 [端到端流程](references/crud/new-module.md)、[DDL](references/data/ddl.md)、[实体](references/crud/entity.md)、[Mapper 与 Biz](references/data/mapper-biz.md)、[Controller](references/crud/controller.md)。修改已有资源时必读涉及层的参考文件。对照完整同类实现及当前基类，确认可复用端点。
+2. 按 entity、mapper、biz、rest、vo 分层。普通逻辑删除实体继承 `BaseDelEntity`，租户表采用对应租户基类。对齐双库 DDL、主键、审计、自动填充、逻辑删除和租户字段。业务审核信息另存。禁止只建查询投影替代业务实体。
+3. 普通 CRUD 使用 `FaBaseMapper`、`BaseBiz`、`BaseController`，树形使用 `BaseTreeBiz`、`BaseTreeController`，按框架使用 `@FaModalName` 和 `@FaLogBiz`。SQL 放 Mapper/XML，禁止普通业务使用 JdbcTemplate 另建持久化链路。复用基类的查询、分页和写入机制。
+4. 仅对专用功能扩展 Biz 或 Service。只读资源优先用框架只读基类。对审批、发布等受限业务，核查继承的单条、批量、导入、导出、删除等端点，统一落实权限、租户隔离和状态校验。
+
+## 交付前复核
+
+对照新增文件和实际差异逐层检查上述要求。验证业务字段与审计字段可同时保留，覆盖关键权限、状态及异常路径。数据库变更按 DDL 规范执行双库解析验证。功能测试和架构复核分别给出结果，修复本次偏差后再交付。
 
 ## 常用场景：定时任务执行日志
 

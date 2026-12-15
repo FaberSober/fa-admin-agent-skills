@@ -6,13 +6,18 @@ description: >
 
 # FA Admin 前端
 
-## 常用场景：新增一个 CRUD 页面
+## 普通管理页面必须执行
 
-1. 找最相近 feature，复用 configs/services/types 结构。→ [references/pages/feature-modules.md](references/pages/feature-modules.md)
-2. 加 types 和 services。→ [references/pages/crud-pages.md](references/pages/crud-pages.md)
-3. 写列表页和弹窗。→ [references/pages/table.md](references/pages/table.md)、[references/components/modal.md](references/components/modal.md)
-4. 按需用 Select/Tree/Form。→ [references/pages/select.md](references/pages/select.md)
-5. 局部 typecheck/lint。
+项目质量优先。按页面用途判断适用模式。AI、审批、文件等模块内的台账和管理列表同样适用。专用画布或阅读器的例外仅限对应区域。无既定例外时，偏离强制规范前先说明原因和风险并取得确认。
+
+1. 新增业务模块、CRUD 或改造列表前，必读 [模块组织](references/pages/feature-modules.md)、[CRUD 页面](references/pages/crud-pages.md)、[业务表格](references/pages/table.md)、[列表布局](references/pages/list-layout.md)。涉及弹窗时读 [弹窗规范](references/components/modal.md)。同时使用 `fa-compact-admin-ui` 核对对应布局、密度、交互和主题。
+2. 检查符合规范的同类完整页面、服务、类型和公共组件。按 feature 目录组织，沿用适用的 API 基类、聚合导出、权限及加载机制。
+3. 普通业务列表使用 `CompactSystemList`、`BaseBizTable`、`BaseTableUtils`、`compactSystemColumns` 和 `useTableQueryParams`。对接服务端查询、重置、分页、排序、组合查询、查询场景和字段设置。禁止用原生 Table 或本地全量过滤代替标准列表。
+4. 工具栏使用 `columnConfigInToolbar`，分页贴底。操作列使用 `fixed: 'right'`、`tcRequired: true`、`tcType: 'menu'` 和 `TableActionButton`。业务弹窗用 `DragModal` 或其封装，辅助明细表可用 `CompactListTable`。
+
+## 交付前复核
+
+逐页检查实际组件、接口接线、权限、查询与分页联动、配置标识及字段键兼容性。检查空数据、窄屏、长内容和明暗主题。定向类型检查与 lint 之外，验证关键交互及异常路径。修复本次规范偏差，明确区分已验证和待人工验证的内容。
 
 ## 参考文档
 
