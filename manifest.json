@@ -16,6 +16,10 @@
     {
       "name": "fa-admin-mobile-x",
       "path": "skills/fa-admin-mobile-x"
+    },
+    {
+      "name": "fa-code-quality-review",
+      "path": "skills/fa-code-quality-review"
     }
   ]
 }

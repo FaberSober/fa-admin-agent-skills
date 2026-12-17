@@ -1,0 +1,4 @@
+interface:
+  display_name: "FA 代码质量审查"
+  short_description: "核对项目规范、冗余防御与安全边界，复杂任务由独立 Agent 复核"
+  default_prompt: "使用 $fa-code-quality-review 审查本次变更，报告有证据的问题和验证缺口。"
