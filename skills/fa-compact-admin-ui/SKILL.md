@@ -1,6 +1,6 @@
 ---
 name: fa-compact-admin-ui
-description: 为高信息密度的后台、运营控制台和桌面管理工具设计、实现或审查紧凑界面。适用于 Web 和原生桌面端的明暗主题、设计 Token、数据表格、表单、导航和浮层，兼容宿主项目现有组件体系。
+description: 为高信息密度的后台、运营控制台和桌面管理工具设计、实现或审查紧凑界面。适用于 Web 和原生桌面端的明暗主题、设计 Token、数据表格、时间序列图表、表单、导航和浮层，兼容宿主项目现有组件体系。
 ---
 
 # FA 紧凑界面设计规范
@@ -26,6 +26,7 @@ description: 为高信息密度的后台、运营控制台和桌面管理工具�
 | 主题与色彩 | [语义 Token](references/design-tokens.md)、[暗色主题](references/dark-mode.md) |
 | 密度、文字与图标 | [排版](references/typography.md)、[尺寸与间距](references/spacing.md) |
 | 表单、导航、浮层、反馈 | [组件](references/components.md) |
+| 时间序列图表、趋势对比与缩放 | [图表](references/charts.md) |
 | 数据台账和分页 | [表格](references/table.md) |
 | 页面结构和滚动区域 | [布局](references/layout.md) |
 | Web 实现，包括基于浏览器渲染的桌面应用 | [Web CSS 映射](references/implementations/web-css.md) |

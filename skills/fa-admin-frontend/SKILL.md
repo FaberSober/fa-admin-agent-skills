@@ -1,7 +1,7 @@
 ---
 name: fa-admin-frontend
 description: >
-  FA Admin 框架（React/Vite + Ant Design + @fa/ui）前端开发规范。在新增或修改后台页面、CRUD、feature 模块、表格/表单/选择器、弹窗、文件上传、JSON 组件、路由标签、状态事件、遥测埋点、主题样式、Vite/pnpm 工具链时使用。适用于以 fa-admin-pages 和 @fa/ui 为基座的 FA Admin 业务项目。
+  FA Admin 框架（React/Vite + Ant Design + @fa/ui）前端开发规范。在新增或修改后台页面、CRUD、feature 模块、表格/表单/选择器、ECharts 时间序列图表、弹窗、文件上传、JSON 组件、路由标签、状态事件、遥测埋点、主题样式、Vite/pnpm 工具链时使用。适用于以 fa-admin-pages 和 @fa/ui 为基座的 FA Admin 业务项目。
 ---
 
 # FA Admin 前端
@@ -30,6 +30,7 @@ description: >
 | Form 表单、InputNumber、Switch | [pages/form.md](references/pages/form.md) |
 | Select/SearchSelect 选择器、下拉选项 options | [pages/select.md](references/pages/select.md) |
 | FolderTree 目录侧栏、Tree/Cascader 树选择 | [pages/tree.md](references/pages/tree.md) |
+| 时间序列图表、ECharts 图内缩放和平移 | [pages/charts.md](references/pages/charts.md) |
 | 日期处理 | [pages/date.md](references/pages/date.md) |
 | Loading 请求状态 | [pages/loading.md](references/pages/loading.md) |
 | Tabs 标签页 | [pages/tabs.md](references/pages/tabs.md) |
